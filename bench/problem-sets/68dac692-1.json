@@ -1,0 +1,45 @@
+{
+ "v": 1,
+ "source": {
+  "dataset": "SWE-bench/SWE-bench_Lite",
+  "dataset_revision": "b0dde1093fe417d83b7184254edf8199c1f0dff5",
+  "verified_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+  "tasks_commit": "3d07b464b7b311a0cbfb5ed5b2d8a3b96f84a33d",
+  "repos": [
+   "sympy/sympy"
+  ],
+  "size": 1,
+  "seed": 3,
+  "patch_line_bins": [
+   6,
+   20
+  ]
+ },
+ "instances": [
+  {
+   "id": "sympy__sympy-14396",
+   "repo": "sympy/sympy",
+   "base_commit": "f35ad6411f86a15dd78db39c29d1e5291f66f9b5",
+   "problem_statement": "Poly(domain='RR[y,z]') doesn't work\n``` py\nIn [14]: Poly(1.2*x*y*z, x)\nOut[14]: Poly(1.2*y*z*x, x, domain='RR[y,z]')\n\nIn [15]: Poly(1.2*x*y*z, x, domain='RR[y,z]')\n---------------------------------------------------------------------------\nOptionError                               Traceback (most recent call last)\n<ipython-input-15-d83389519ae1> in <module>()\n----> 1 Poly(1.2*x*y*z, x, domain='RR[y,z]')\n\n/Users/aaronmeurer/Documents/Python/sympy/sympy-scratch/sympy/polys/polytools.py in __new__(cls, rep, *gens, **args)\n     69     def __new__(cls, rep, *gens, **args):\n     70         \"\"\"Create a new polynomial instance out of something useful. \"\"\"\n---> 71         opt = options.build_options(gens, args)\n     72\n     73         if 'order' in opt:\n\n/Users/aaronmeurer/Documents/Python/sympy/sympy-scratch/sympy/polys/polyoptions.py in build_options(gens, args)\n    718\n    719     if len(args) != 1 or 'opt' not in args or gens:\n--> 720         return Options(gens, args)\n    721     else:\n    722         return args['opt']\n\n/Users/aaronmeurer/Documents/Python/sympy/sympy-scratch/sympy/polys/polyoptions.py in __init__(self, gens, args, flags, strict)\n    151                     self[option] = cls.preprocess(value)\n    152\n--> 153         preprocess_options(args)\n    154\n    155         for key, value in dict(defaults).items():\n\n/Users/aaronmeurer/Documents/Python/sympy/sympy-scratch/sympy/polys/polyoptions.py in preprocess_options(args)\n    149\n    150                 if value is not None:\n--> 151                     self[option] = cls.preprocess(value)\n    152\n    153         preprocess_options(args)\n\n/Users/aaronmeurer/Documents/Python/sympy/sympy-scratch/sympy/polys/polyoptions.py in preprocess(cls, domain)\n    480                 return sympy.polys.domains.QQ.algebraic_field(*gens)\n    481\n--> 482         raise OptionError('expected a valid domain specification, got %s' % domain)\n    483\n    484     @classmethod\n\nOptionError: expected a valid domain specification, got RR[y,z]\n```\n\nAlso, the wording of error message could be improved\n\n",
+   "difficulty": "medium",
+   "difficulty_source": "patch_lines",
+   "env": {
+    "python": "3.9.20",
+    "pip": [
+     "flake8==7.1.1",
+     "mccabe==0.7.0",
+     "mpmath==1.3.0",
+     "pip==24.2",
+     "pycodestyle==2.12.1",
+     "pyflakes==3.2.0",
+     "setuptools==75.1.0",
+     "wheel==0.44.0",
+     "flake8-comprehensions==3.15.0"
+    ],
+    "install": "python -m pip install -e ."
+   }
+  }
+ ],
+ "id": "68dac692-1",
+ "sha256": "68dac692131dc7d0152aeed25fd024db2aee136dcd7de69fde26e42ee140c51a"
+}

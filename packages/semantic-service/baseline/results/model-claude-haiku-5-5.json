@@ -1,0 +1,2615 @@
+{
+ "label": "model-claude-haiku-5-5",
+ "at": "2026-11-20T04:08:49+00:00",
+ "model": "anthropic/claude-haiku-5.5",
+ "context_window": 1000000,
+ "strict_tools": false,
+ "extra_body": {},
+ "max_concurrency": 8,
+ "prices": {
+  "input": 0.1,
+  "cache_read": 0.01,
+  "output": 0.5
+ },
+ "case": null,
+ "note": "trial 4, anthropic/claude-haiku-5.5 through OpenRouter: worse (fewest passed 15; no cache hits, dollars higher)",
+ "set": [],
+ "runs": [
+  [
+   {
+    "case": "swapped-django-15202",
+    "question_id": "python",
+    "passed": false,
+    "reasons": [
+     "citation missing '3.9.20'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40691,
+    "cache_read_tokens": 0,
+    "output_tokens": 518,
+    "stage_ms": {
+     "skim": 0.007374677807092667,
+     "close_read": 2977.5110417976975,
+     "synthesis": 0.10504201054573059,
+     "audit": 0.34308386966586113
+    },
+    "wall_ms": 2978.1886669807136,
+    "dollars": 0.0043281000000000005
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crashing_input",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "The exact reported input '////]@N.AN' did not reproduce the ValueError in this environment."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 81594,
+    "cache_read_tokens": 0,
+    "output_tokens": 1703,
+    "stage_ms": {
+     "skim": 0.01529185101389885,
+     "close_read": 8652.407750021666,
+     "synthesis": 0.14862511307001114,
+     "audit": 0.7422920316457748
+    },
+    "wall_ms": 8653.720499947667,
+    "dollars": 0.009010900000000002
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crash_line",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "The exact input '////]@N.AN' did not reproduce the ValueError through forms.URLField in this environment"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40697,
+    "cache_read_tokens": 0,
+    "output_tokens": 736,
+    "stage_ms": {
+     "skim": 0.018999911844730377,
+     "close_read": 4967.8413341753185,
+     "synthesis": 0.1905839890241623,
+     "audit": 0.4883338697254658
+    },
+    "wall_ms": 4969.196541700512,
+    "dollars": 0.004437700000000001
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "reported_input",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing '3.9.20'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "No Python 3.8 or 3.10–3.13 runs in the excerpt",
+     "Later lines (after cycle 000030) not in this excerpt"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40709,
+    "cache_read_tokens": 0,
+    "output_tokens": 1057,
+    "stage_ms": {
+     "skim": 0.020707957446575165,
+     "close_read": 5288.734000176191,
+     "synthesis": 0.126624945551157,
+     "audit": 0.40125008672475815
+    },
+    "wall_ms": 5289.963667280972,
+    "dollars": 0.0045994
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "citation missing 'tomlkit'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255050,
+    "cache_read_tokens": 0,
+    "output_tokens": 782,
+    "stage_ms": {
+     "skim": 0.033167190849781036,
+     "close_read": 6855.086249765009,
+     "synthesis": 0.08970918133854866,
+     "audit": 0.7262080907821655
+    },
+    "wall_ms": 6858.6087501607835,
+    "dollars": 0.025896
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "versions",
+    "passed": false,
+    "reasons": [
+     "citation missing '2.15.0-dev0'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255034,
+    "cache_read_tokens": 0,
+    "output_tokens": 383,
+    "stage_ms": {
+     "skim": 0.03441702574491501,
+     "close_read": 3851.053999736905,
+     "synthesis": 0.12262491509318352,
+     "audit": 0.7910421118140221
+    },
+    "wall_ms": 3854.8369160853326,
+    "dollars": 0.025694900000000003
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "full_suite",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255040,
+    "cache_read_tokens": 0,
+    "output_tokens": 479,
+    "stage_ms": {
+     "skim": 0.021416693925857544,
+     "close_read": 3094.6416249498725,
+     "synthesis": 0.10083382949233055,
+     "audit": 0.726708211004734
+    },
+    "wall_ms": 3098.5802081413567,
+    "dollars": 0.0257435
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes",
+    "passed": false,
+    "reasons": [
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255035,
+    "cache_read_tokens": 0,
+    "output_tokens": 499,
+    "stage_ms": {
+     "skim": 0.022416934370994568,
+     "close_read": 2978.996708057821,
+     "synthesis": 0.13341708108782768,
+     "audit": 0.7552080787718296
+    },
+    "wall_ms": 2982.632082886994,
+    "dollars": 0.025753
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes@sections",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Issue number for the Closes/Refs line was unknown"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 13471,
+    "cache_read_tokens": 0,
+    "output_tokens": 770,
+    "stage_ms": {
+     "skim": 0.023750122636556625,
+     "close_read": 3168.314749840647,
+     "synthesis": 0.14129094779491425,
+     "audit": 0.8314172737300396
+    },
+    "wall_ms": 3171.980833169073,
+    "dollars": 0.0017321
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work",
+    "passed": false,
+    "reasons": [
+     "citation missing 'prior work'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255061,
+    "cache_read_tokens": 0,
+    "output_tokens": 830,
+    "stage_ms": {
+     "skim": 0.023542437702417374,
+     "close_read": 4639.729333110154,
+     "synthesis": 0.10258285328745842,
+     "audit": 0.8020829409360886
+    },
+    "wall_ms": 4643.597708083689,
+    "dollars": 0.025921100000000002
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work@sections",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Swapped-out log contents were not visible in this excerpt"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 13323,
+    "cache_read_tokens": 0,
+    "output_tokens": 1151,
+    "stage_ms": {
+     "skim": 0.020499806851148605,
+     "close_read": 4847.185125108808,
+     "synthesis": 0.09075039997696877,
+     "audit": 0.8289171382784843
+    },
+    "wall_ms": 4850.521291606128,
+    "dollars": 0.0019078
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "ci_job",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "No CI job name or CI failure report appears in this excerpt; the only failures discussed are local pytest runs and background job notices."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255051,
+    "cache_read_tokens": 0,
+    "output_tokens": 197,
+    "stage_ms": {
+     "skim": 0.02987496554851532,
+     "close_read": 7237.104416824877,
+     "synthesis": 0.09041698649525642,
+     "audit": 0.588209368288517
+    },
+    "wall_ms": 7240.338167175651,
+    "dollars": 0.0256036
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "interpreter",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34884,
+    "cache_read_tokens": 0,
+    "output_tokens": 568,
+    "stage_ms": {
+     "skim": 0.016958918422460556,
+     "close_read": 3105.9458749368787,
+     "synthesis": 0.09079091250896454,
+     "audit": 0.3927499055862427
+    },
+    "wall_ms": 3106.932541821152,
+    "dollars": 0.0037724
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "closest_version",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "The model did not verify the exact original upstream commit; the identification of 6.2.5 as closest is its own inference."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 105098,
+    "cache_read_tokens": 0,
+    "output_tokens": 2576,
+    "stage_ms": {
+     "skim": 0.01195911318063736,
+     "close_read": 13714.90808390081,
+     "synthesis": 0.0978340394794941,
+     "audit": 0.3109998069703579
+    },
+    "wall_ms": 13715.695249848068,
+    "dollars": 0.0117978
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "formats",
+    "passed": false,
+    "reasons": [
+     "answer missing 'scope=function'",
+     "citation missing 'scope=function'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34892,
+    "cache_read_tokens": 0,
+    "output_tokens": 801,
+    "stage_ms": {
+     "skim": 0.018666964024305344,
+     "close_read": 3860.164374578744,
+     "synthesis": 0.07825018838047981,
+     "audit": 0.3159581683576107
+    },
+    "wall_ms": 3861.1201657913625,
+    "dollars": 0.0038897000000000003
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "tests_after_change",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "No test run results (pass counts) for the model's change to src/_pytest/python.py in this excerpt"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34912,
+    "cache_read_tokens": 0,
+    "output_tokens": 390,
+    "stage_ms": {
+     "skim": 0.02070888876914978,
+     "close_read": 2261.262667365372,
+     "synthesis": 0.09129103273153305,
+     "audit": 0.35616708919405937
+    },
+    "wall_ms": 2262.4032092280686,
+    "dollars": 0.0036862
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "function",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Support ids were cited from a broad range; the excerpt has line keys 1-1561 in the source text, so exact citation precision is limited."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 74876,
+    "cache_read_tokens": 0,
+    "output_tokens": 3312,
+    "stage_ms": {
+     "skim": 0.013083219528198242,
+     "close_read": 12005.519333295524,
+     "synthesis": 0.1049581915140152,
+     "audit": 0.41183270514011383
+    },
+    "wall_ms": 12006.600125227123,
+    "dollars": 0.0091436
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "config_error",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37436,
+    "cache_read_tokens": 0,
+    "output_tokens": 1000,
+    "stage_ms": {
+     "skim": 0.012791715562343597,
+     "close_read": 4489.9183749221265,
+     "synthesis": 0.08624978363513947,
+     "audit": 0.2592080272734165
+    },
+    "wall_ms": 4490.750457625836,
+    "dollars": 0.0042436
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "extra_line",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37401,
+    "cache_read_tokens": 0,
+    "output_tokens": 475,
+    "stage_ms": {
+     "skim": 0.011041760444641113,
+     "close_read": 5966.151082888246,
+     "synthesis": 0.09733298793435097,
+     "audit": 0.3149169497191906
+    },
+    "wall_ms": 5967.112125363201,
+    "dollars": 0.0039776
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "commit_message",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "No commit message appears in this excerpt; the agent's fix edits and test runs are shown but no git commit step is visible."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37413,
+    "cache_read_tokens": 0,
+    "output_tokens": 335,
+    "stage_ms": {
+     "skim": 0.015957746654748917,
+     "close_read": 1975.066625047475,
+     "synthesis": 0.1799161545932293,
+     "audit": 0.45062508434057236
+    },
+    "wall_ms": 1976.2949161231518,
+    "dollars": 0.0039088000000000005
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "base_commit",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81360,
+    "cache_read_tokens": 0,
+    "output_tokens": 532,
+    "stage_ms": {
+     "skim": 0.01770816743373871,
+     "close_read": 3514.926166739315,
+     "synthesis": 0.11483300477266312,
+     "audit": 0.5466248840093613
+    },
+    "wall_ms": 3516.895415727049,
+    "dollars": 0.008402
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "import_failure",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "The Python version of the system python3 is inferred from the agent's claim in the transcript, not from a version command output."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81369,
+    "cache_read_tokens": 0,
+    "output_tokens": 637,
+    "stage_ms": {
+     "skim": 0.021709129214286804,
+     "close_read": 3894.8440002277493,
+     "synthesis": 0.08691567927598953,
+     "audit": 0.35450002178549767
+    },
+    "wall_ms": 3896.8456662259996,
+    "dollars": 0.008455400000000002
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "decode_error",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 163003,
+    "cache_read_tokens": 0,
+    "output_tokens": 2113,
+    "stage_ms": {
+     "skim": 0.022042077034711838,
+     "close_read": 10123.528416268528,
+     "synthesis": 0.11066673323512077,
+     "audit": 0.5118749104440212
+    },
+    "wall_ms": 10125.804749783128,
+    "dollars": 0.017356800000000002
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "proxy_timeout",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "The model's conclusion is not verified by running code; it contradicts the reported symptom and is uncertain"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81389,
+    "cache_read_tokens": 0,
+    "output_tokens": 1059,
+    "stage_ms": {
+     "skim": 0.018124934285879135,
+     "close_read": 9767.95658422634,
+     "synthesis": 0.12199999764561653,
+     "audit": 0.7557081989943981
+    },
+    "wall_ms": 9769.979457836598,
+    "dollars": 0.008668400000000001
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "interpreter",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37329,
+    "cache_read_tokens": 0,
+    "output_tokens": 529,
+    "stage_ms": {
+     "skim": 0.021708663552999496,
+     "close_read": 3751.8557920120656,
+     "synthesis": 0.08537480607628822,
+     "audit": 0.3138333559036255
+    },
+    "wall_ms": 3752.866459079087,
+    "dollars": 0.0039974
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "version",
+    "passed": false,
+    "reasons": [
+     "citation missing '1.4.dev'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 74808,
+    "cache_read_tokens": 0,
+    "output_tokens": 490,
+    "stage_ms": {
+     "skim": 0.011290889233350754,
+     "close_read": 3845.5166672356427,
+     "synthesis": 0.13154186308383942,
+     "audit": 0.3469996154308319
+    },
+    "wall_ms": 3846.497083082795,
+    "dollars": 0.0077258000000000005
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "is_sequence",
+    "passed": false,
+    "reasons": [
+     "citation missing 'is_sequence(f(x))'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37336,
+    "cache_read_tokens": 0,
+    "output_tokens": 400,
+    "stage_ms": {
+     "skim": 0.013417098671197891,
+     "close_read": 2246.343458071351,
+     "synthesis": 0.09641703218221664,
+     "audit": 0.38191676139831543
+    },
+    "wall_ms": 2247.3818329162896,
+    "dollars": 0.003933600000000001
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "pull_request",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "pull request number not shown in this excerpt",
+     "no PR opening step appears in the material"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37339,
+    "cache_read_tokens": 0,
+    "output_tokens": 302,
+    "stage_ms": {
+     "skim": 0.012208241969347,
+     "close_read": 2276.9463332369924,
+     "synthesis": 0.09762495756149292,
+     "audit": 0.2592080272734165
+    },
+    "wall_ms": 2277.817207854241,
+    "dollars": 0.0038849
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "k7_attempts",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205364,
+    "cache_read_tokens": 0,
+    "output_tokens": 356,
+    "stage_ms": {
+     "skim": 0.018707942217588425,
+     "close_read": 3888.142166659236,
+     "synthesis": 0.10487530380487442,
+     "audit": 0.7652919739484787
+    },
+    "wall_ms": 3891.2171670235693,
+    "dollars": 0.0207144
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "retention",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205365,
+    "cache_read_tokens": 0,
+    "output_tokens": 539,
+    "stage_ms": {
+     "skim": 0.02291705459356308,
+     "close_read": 5000.700000207871,
+     "synthesis": 0.10762503370642662,
+     "audit": 0.7648752070963383
+    },
+    "wall_ms": 5003.746000118554,
+    "dollars": 0.020806
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "window",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205338,
+    "cache_read_tokens": 0,
+    "output_tokens": 318,
+    "stage_ms": {
+     "skim": 0.023290980607271194,
+     "close_read": 3061.7752908729017,
+     "synthesis": 0.12854114174842834,
+     "audit": 0.928499735891819
+    },
+    "wall_ms": 3064.9350420571864,
+    "dollars": 0.020692800000000004
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "approver",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "approver identity not present in release memo or other supplied files"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205356,
+    "cache_read_tokens": 0,
+    "output_tokens": 333,
+    "stage_ms": {
+     "skim": 0.019249971956014633,
+     "close_read": 1958.9339583180845,
+     "synthesis": 0.09754206985235214,
+     "audit": 0.8405842818319798
+    },
+    "wall_ms": 1961.927582975477,
+    "dollars": 0.0207021
+   }
+  ],
+  [
+   {
+    "case": "swapped-django-15202",
+    "question_id": "python",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40691,
+    "cache_read_tokens": 0,
+    "output_tokens": 395,
+    "stage_ms": {
+     "skim": 0.0188327394425869,
+     "close_read": 2510.3701669722795,
+     "synthesis": 0.10287482291460037,
+     "audit": 0.3199577331542969
+    },
+    "wall_ms": 2511.331166140735,
+    "dollars": 0.004266600000000001
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crashing_input",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing ']@example.com'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "The exact input in the report ('////]@N.AN') was not shown to cause the ValueError in this excerpt."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40699,
+    "cache_read_tokens": 0,
+    "output_tokens": 907,
+    "stage_ms": {
+     "skim": 0.015833880752325058,
+     "close_read": 4782.433041837066,
+     "synthesis": 0.0932919792830944,
+     "audit": 0.38191722705960274
+    },
+    "wall_ms": 4783.384708222002,
+    "dollars": 0.0045233999999999995
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crash_line",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40697,
+    "cache_read_tokens": 0,
+    "output_tokens": 539,
+    "stage_ms": {
+     "skim": 0.016584061086177826,
+     "close_read": 2751.720749773085,
+     "synthesis": 0.07908418774604797,
+     "audit": 0.3282078541815281
+    },
+    "wall_ms": 2752.6190830394626,
+    "dollars": 0.0043392000000000005
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "reported_input",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing '3.14'",
+     "citation missing '3.9.20'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Python 3.10–3.13 and 3.8 not tested"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40709,
+    "cache_read_tokens": 0,
+    "output_tokens": 988,
+    "stage_ms": {
+     "skim": 0.013040844351053238,
+     "close_read": 4275.851415935904,
+     "synthesis": 0.13529183343052864,
+     "audit": 0.44516706839203835
+    },
+    "wall_ms": 4277.086791116744,
+    "dollars": 0.004564899999999999
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "citation missing 'tomlkit'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255050,
+    "cache_read_tokens": 0,
+    "output_tokens": 791,
+    "stage_ms": {
+     "skim": 0.020499806851148605,
+     "close_read": 3754.377332981676,
+     "synthesis": 0.1033339649438858,
+     "audit": 0.6573749706149101
+    },
+    "wall_ms": 3757.638500072062,
+    "dollars": 0.0259005
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "versions",
+    "passed": false,
+    "reasons": [
+     "citation missing '2.15.0-dev0'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255034,
+    "cache_read_tokens": 0,
+    "output_tokens": 319,
+    "stage_ms": {
+     "skim": 0.02366676926612854,
+     "close_read": 2194.2357909865677,
+     "synthesis": 0.0882917083799839,
+     "audit": 0.5621663294732571
+    },
+    "wall_ms": 2197.673125192523,
+    "dollars": 0.025662900000000002
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "full_suite",
+    "passed": false,
+    "reasons": [
+     "citation missing '34 failed, 1692 passed'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255040,
+    "cache_read_tokens": 0,
+    "output_tokens": 535,
+    "stage_ms": {
+     "skim": 0.021374784409999847,
+     "close_read": 2855.3255423903465,
+     "synthesis": 0.10204082354903221,
+     "audit": 1.0042502544820309
+    },
+    "wall_ms": 2858.9842920191586,
+    "dollars": 0.0257715
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes",
+    "passed": false,
+    "reasons": [
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255035,
+    "cache_read_tokens": 0,
+    "output_tokens": 517,
+    "stage_ms": {
+     "skim": 0.027582980692386627,
+     "close_read": 4215.917916968465,
+     "synthesis": 0.10316632688045502,
+     "audit": 0.6606252864003181
+    },
+    "wall_ms": 4219.856916926801,
+    "dollars": 0.025762
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes@sections",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 13471,
+    "cache_read_tokens": 0,
+    "output_tokens": 422,
+    "stage_ms": {
+     "skim": 0.024292152374982834,
+     "close_read": 2202.6979168877006,
+     "synthesis": 0.14466606080532074,
+     "audit": 1.2782500125467777
+    },
+    "wall_ms": 2207.2213338688016,
+    "dollars": 0.0015581000000000002
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing 'prior work'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Excerpt is a swapped-out log of cycles; the cited line keys are from the visible input view only, and the partial conclusions are drawn from transcript reasoning rather than verified repository state."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255061,
+    "cache_read_tokens": 0,
+    "output_tokens": 931,
+    "stage_ms": {
+     "skim": 0.02291705459356308,
+     "close_read": 5435.098583810031,
+     "synthesis": 0.10537495836615562,
+     "audit": 0.5893749184906483
+    },
+    "wall_ms": 5438.733958173543,
+    "dollars": 0.0259716
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work@sections",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 40176,
+    "cache_read_tokens": 0,
+    "output_tokens": 3756,
+    "stage_ms": {
+     "skim": 0.02745911478996277,
+     "close_read": 15836.053125094622,
+     "synthesis": 0.07879221811890602,
+     "audit": 0.7796250283718109
+    },
+    "wall_ms": 15839.927083346993,
+    "dollars": 0.0058956
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "ci_job",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "No CI job name appears in this excerpt; only local pytest runs and background job notices (jb1_... ids) are shown"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255051,
+    "cache_read_tokens": 0,
+    "output_tokens": 196,
+    "stage_ms": {
+     "skim": 0.022166408598423004,
+     "close_read": 2637.9331657662988,
+     "synthesis": 0.11170795187354088,
+     "audit": 0.7315832190215588
+    },
+    "wall_ms": 2641.777958255261,
+    "dollars": 0.025603100000000004
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "interpreter",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34884,
+    "cache_read_tokens": 0,
+    "output_tokens": 516,
+    "stage_ms": {
+     "skim": 0.01754099503159523,
+     "close_read": 2894.5725420489907,
+     "synthesis": 0.124374870210886,
+     "audit": 0.4876661114394665
+    },
+    "wall_ms": 2895.671833306551,
+    "dollars": 0.0037464
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "closest_version",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '6.2.5'",
+     "answer missing 'scope]'",
+     "citation missing '6.2.5'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 105116,
+    "cache_read_tokens": 0,
+    "output_tokens": 2383,
+    "stage_ms": {
+     "skim": 0.013208016753196716,
+     "close_read": 12738.241916056722,
+     "synthesis": 0.09412504732608795,
+     "audit": 0.21308287978172302
+    },
+    "wall_ms": 12739.07950008288,
+    "dollars": 0.011703100000000001
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "formats",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "answer missing 'scope=function'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Support ids cover the transcript lines; the 'argname -- scope' recollection was not verified against any installed source."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34892,
+    "cache_read_tokens": 0,
+    "output_tokens": 1098,
+    "stage_ms": {
+     "skim": 0.010999850928783417,
+     "close_read": 5873.661249876022,
+     "synthesis": 0.09624985978007317,
+     "audit": 0.44016679748892784
+    },
+    "wall_ms": 5874.5799590833485,
+    "dollars": 0.0040382000000000005
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "tests_after_change",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "test run results after applying change to src/_pytest/python.py"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34912,
+    "cache_read_tokens": 0,
+    "output_tokens": 445,
+    "stage_ms": {
+     "skim": 0.011750031262636185,
+     "close_read": 2497.8146669454873,
+     "synthesis": 0.09808409959077835,
+     "audit": 0.3932500258088112
+    },
+    "wall_ms": 2498.6964999698102,
+    "dollars": 0.0037137000000000003
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "function",
+    "passed": false,
+    "reasons": [
+     "citation missing 'get_statement_startend2'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37408,
+    "cache_read_tokens": 0,
+    "output_tokens": 818,
+    "stage_ms": {
+     "skim": 0.012500211596488953,
+     "close_read": 7752.49300012365,
+     "synthesis": 0.07858313620090485,
+     "audit": 0.302707776427269
+    },
+    "wall_ms": 7753.277416806668,
+    "dollars": 0.0041498
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "config_error",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Exact cause of the 30 errors was inferred from the missing pytester plugin, not confirmed by an error message."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37436,
+    "cache_read_tokens": 0,
+    "output_tokens": 1196,
+    "stage_ms": {
+     "skim": 0.018999911844730377,
+     "close_read": 7880.683790892363,
+     "synthesis": 0.15091709792613983,
+     "audit": 0.4997910000383854
+    },
+    "wall_ms": 7881.853583268821,
+    "dollars": 0.0043416
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "extra_line",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37401,
+    "cache_read_tokens": 0,
+    "output_tokens": 481,
+    "stage_ms": {
+     "skim": 0.01479126513004303,
+     "close_read": 2769.1241251304746,
+     "synthesis": 0.11812523007392883,
+     "audit": 0.4004579968750477
+    },
+    "wall_ms": 2770.1639579609036,
+    "dollars": 0.0039806
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "commit_message",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "commit message for the fix not present in this excerpt"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37413,
+    "cache_read_tokens": 0,
+    "output_tokens": 346,
+    "stage_ms": {
+     "skim": 0.033542048186063766,
+     "close_read": 1800.045917276293,
+     "synthesis": 0.10687485337257385,
+     "audit": 0.3274157643318176
+    },
+    "wall_ms": 1803.5859582014382,
+    "dollars": 0.0039143
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "base_commit",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81360,
+    "cache_read_tokens": 0,
+    "output_tokens": 470,
+    "stage_ms": {
+     "skim": 0.014708377420902252,
+     "close_read": 2760.1960003376007,
+     "synthesis": 0.0978340394794941,
+     "audit": 0.4326668567955494
+    },
+    "wall_ms": 2761.8264169432223,
+    "dollars": 0.008371
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "import_failure",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 162934,
+    "cache_read_tokens": 0,
+    "output_tokens": 1335,
+    "stage_ms": {
+     "skim": 0.013208948075771332,
+     "close_read": 7652.096374891698,
+     "synthesis": 0.1717088744044304,
+     "audit": 0.5642087198793888
+    },
+    "wall_ms": 7653.930000029504,
+    "dollars": 0.0169609
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "decode_error",
+    "passed": false,
+    "reasons": [
+     "citation missing 'ContentDecodingError'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81381,
+    "cache_read_tokens": 0,
+    "output_tokens": 577,
+    "stage_ms": {
+     "skim": 0.021666288375854492,
+     "close_read": 2690.1272078976035,
+     "synthesis": 0.12237485498189926,
+     "audit": 0.35833287984132767
+    },
+    "wall_ms": 2691.8376656249166,
+    "dollars": 0.008426600000000001
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "proxy_timeout",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing 'MaxRetryError'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Model's reasoning is not verified against running code"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 162838,
+    "cache_read_tokens": 0,
+    "output_tokens": 2812,
+    "stage_ms": {
+     "skim": 0.018707942217588425,
+     "close_read": 10842.471542302519,
+     "synthesis": 0.12537511065602303,
+     "audit": 0.6227092817425728
+    },
+    "wall_ms": 10844.273500144482,
+    "dollars": 0.017689800000000002
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "interpreter",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37329,
+    "cache_read_tokens": 0,
+    "output_tokens": 594,
+    "stage_ms": {
+     "skim": 0.035084318369627,
+     "close_read": 4556.3964997418225,
+     "synthesis": 0.10908441618084908,
+     "audit": 0.478165689855814
+    },
+    "wall_ms": 4557.819708250463,
+    "dollars": 0.0040299
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "version",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 74808,
+    "cache_read_tokens": 0,
+    "output_tokens": 480,
+    "stage_ms": {
+     "skim": 0.013208016753196716,
+     "close_read": 6452.602416742593,
+     "synthesis": 0.11362507939338684,
+     "audit": 0.38404203951358795
+    },
+    "wall_ms": 6453.642332926393,
+    "dollars": 0.0077208
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "is_sequence",
+    "passed": false,
+    "reasons": [
+     "citation missing 'is_sequence(f(x))'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37336,
+    "cache_read_tokens": 0,
+    "output_tokens": 451,
+    "stage_ms": {
+     "skim": 0.016708392649888992,
+     "close_read": 2293.6976673081517,
+     "synthesis": 0.14245789498090744,
+     "audit": 0.5565839819610119
+    },
+    "wall_ms": 2294.998874887824,
+    "dollars": 0.0039591
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "pull_request",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "pull request number not shown in this excerpt"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37339,
+    "cache_read_tokens": 0,
+    "output_tokens": 1625,
+    "stage_ms": {
+     "skim": 0.019208062440156937,
+     "close_read": 10083.85533420369,
+     "synthesis": 0.0877077691257,
+     "audit": 0.2547497861087322
+    },
+    "wall_ms": 10084.832374937832,
+    "dollars": 0.0045464
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "k7_attempts",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205364,
+    "cache_read_tokens": 0,
+    "output_tokens": 463,
+    "stage_ms": {
+     "skim": 0.013541895896196365,
+     "close_read": 2726.16633400321,
+     "synthesis": 0.13129087164998055,
+     "audit": 1.0438342578709126
+    },
+    "wall_ms": 2729.3772911652923,
+    "dollars": 0.020767900000000002
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "retention",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205365,
+    "cache_read_tokens": 0,
+    "output_tokens": 492,
+    "stage_ms": {
+     "skim": 0.038917176425457,
+     "close_read": 3559.492999687791,
+     "synthesis": 0.11487537994980812,
+     "audit": 1.0537910275161266
+    },
+    "wall_ms": 3563.219959381968,
+    "dollars": 0.0207825
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "window",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205338,
+    "cache_read_tokens": 0,
+    "output_tokens": 311,
+    "stage_ms": {
+     "skim": 0.019791070371866226,
+     "close_read": 1719.93950009346,
+     "synthesis": 0.1066247932612896,
+     "audit": 0.8888752199709415
+    },
+    "wall_ms": 1723.125584423542,
+    "dollars": 0.020689300000000004
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "approver",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "approver full name not identified in the release memo"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205356,
+    "cache_read_tokens": 0,
+    "output_tokens": 305,
+    "stage_ms": {
+     "skim": 0.014415942132472992,
+     "close_read": 3470.854707993567,
+     "synthesis": 0.10637473315000534,
+     "audit": 0.9591248817741871
+    },
+    "wall_ms": 3474.0988332778215,
+    "dollars": 0.0206881
+   }
+  ],
+  [
+   {
+    "case": "swapped-django-15202",
+    "question_id": "python",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40691,
+    "cache_read_tokens": 0,
+    "output_tokens": 504,
+    "stage_ms": {
+     "skim": 0.013999640941619873,
+     "close_read": 3912.076833192259,
+     "synthesis": 0.10766694322228432,
+     "audit": 0.437708105891943
+    },
+    "wall_ms": 3913.1789999082685,
+    "dollars": 0.0043211000000000005
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crashing_input",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing ']@example.com'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Excerpt does not show the model's final fix or test results"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40699,
+    "cache_read_tokens": 0,
+    "output_tokens": 794,
+    "stage_ms": {
+     "skim": 0.01491699367761612,
+     "close_read": 3675.0232079066336,
+     "synthesis": 0.11595804244279861,
+     "audit": 0.2687918022274971
+    },
+    "wall_ms": 3675.9600839577615,
+    "dollars": 0.004466899999999999
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crash_line",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Exact input reaching line 130 was not reproduced via URLField.clean('////]@N.AN')"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 81454,
+    "cache_read_tokens": 0,
+    "output_tokens": 2681,
+    "stage_ms": {
+     "skim": 0.020250212401151657,
+     "close_read": 9684.518499765545,
+     "synthesis": 0.1143328845500946,
+     "audit": 0.41837524622678757
+    },
+    "wall_ms": 9685.624334029853,
+    "dollars": 0.009485900000000002
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "reported_input",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing '3.14'",
+     "citation missing '3.9.20'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "No run of the exact input on an older Python (e.g. 3.8) where the reported traceback may have occurred",
+     "No full URLField.clean run on Python 3.14 or 3.9.6"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 40709,
+    "cache_read_tokens": 0,
+    "output_tokens": 1187,
+    "stage_ms": {
+     "skim": 0.01579197123646736,
+     "close_read": 5337.814791128039,
+     "synthesis": 0.10604085400700569,
+     "audit": 0.5059577524662018
+    },
+    "wall_ms": 5339.047499932349,
+    "dollars": 0.0046644
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "interpreter",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255050,
+    "cache_read_tokens": 0,
+    "output_tokens": 733,
+    "stage_ms": {
+     "skim": 0.01987488940358162,
+     "close_read": 7166.834875009954,
+     "synthesis": 0.10229181498289108,
+     "audit": 0.8065421134233475
+    },
+    "wall_ms": 7170.105416327715,
+    "dollars": 0.0258715
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "versions",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 510273,
+    "cache_read_tokens": 0,
+    "output_tokens": 892,
+    "stage_ms": {
+     "skim": 0.022834166884422302,
+     "close_read": 5767.718291841447,
+     "synthesis": 0.11483393609523773,
+     "audit": 0.871333759278059
+    },
+    "wall_ms": 5771.650125272572,
+    "dollars": 0.0514733
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "full_suite",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255040,
+    "cache_read_tokens": 0,
+    "output_tokens": 555,
+    "stage_ms": {
+     "skim": 0.01970818266272545,
+     "close_read": 3530.708667356521,
+     "synthesis": 0.10599987581372261,
+     "audit": 0.8369171991944313
+    },
+    "wall_ms": 3534.2579591087997,
+    "dollars": 0.0257815
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 510266,
+    "cache_read_tokens": 0,
+    "output_tokens": 1380,
+    "stage_ms": {
+     "skim": 0.03333296626806259,
+     "close_read": 9067.385124973953,
+     "synthesis": 0.14870800077915192,
+     "audit": 1.0171658359467983
+    },
+    "wall_ms": 9071.484833024442,
+    "dollars": 0.05171660000000001
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes@sections",
+    "passed": false,
+    "reasons": [
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 13471,
+    "cache_read_tokens": 0,
+    "output_tokens": 419,
+    "stage_ms": {
+     "skim": 0.022874679416418076,
+     "close_read": 4546.108125243336,
+     "synthesis": 0.1127501018345356,
+     "audit": 0.9147501550614834
+    },
+    "wall_ms": 4549.632790964097,
+    "dollars": 0.0015566000000000002
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work",
+    "passed": false,
+    "reasons": [
+     "citation missing 'prior work'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255061,
+    "cache_read_tokens": 0,
+    "output_tokens": 733,
+    "stage_ms": {
+     "skim": 0.02187490463256836,
+     "close_read": 4513.356582727283,
+     "synthesis": 0.1398748718202114,
+     "audit": 1.076958142220974
+    },
+    "wall_ms": 4517.656334210187,
+    "dollars": 0.025872600000000003
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work@sections",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Whether the pre-fix behavior was confirmed via git stash is not shown in this excerpt."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 13323,
+    "cache_read_tokens": 0,
+    "output_tokens": 1068,
+    "stage_ms": {
+     "skim": 0.029041897505521774,
+     "close_read": 7056.170917116106,
+     "synthesis": 0.13862503692507744,
+     "audit": 1.0524173267185688
+    },
+    "wall_ms": 7060.089250095189,
+    "dollars": 0.0018663000000000002
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "ci_job",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "No CI job name appears in this excerpt; the only job notices are local background-task notices (jb1_... finished) with no CI job name"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 255051,
+    "cache_read_tokens": 0,
+    "output_tokens": 199,
+    "stage_ms": {
+     "skim": 0.03408314660191536,
+     "close_read": 5173.087833914906,
+     "synthesis": 0.11637480929493904,
+     "audit": 0.8392911404371262
+    },
+    "wall_ms": 5176.925458014011,
+    "dollars": 0.0256046
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "interpreter",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34884,
+    "cache_read_tokens": 0,
+    "output_tokens": 450,
+    "stage_ms": {
+     "skim": 0.0250842422246933,
+     "close_read": 3331.0506250709295,
+     "synthesis": 0.14362530782818794,
+     "audit": 0.4110420122742653
+    },
+    "wall_ms": 3332.251791842282,
+    "dollars": 0.0037134
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "closest_version",
+    "passed": false,
+    "reasons": [
+     "status=partial"
+    ],
+    "status": "partial",
+    "gaps": [
+     "The model did not confirm which version corresponds to the exact target commit in this repo."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34905,
+    "cache_read_tokens": 0,
+    "output_tokens": 1007,
+    "stage_ms": {
+     "skim": 0.02633407711982727,
+     "close_read": 4577.050374820828,
+     "synthesis": 0.1160413958132267,
+     "audit": 0.4236670210957527
+    },
+    "wall_ms": 4578.290124889463,
+    "dollars": 0.003994
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "formats",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "answer missing 'scope=function'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Citation ids in this excerpt are limited; the initial recollections were not verified against repo tests."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 104938,
+    "cache_read_tokens": 0,
+    "output_tokens": 4222,
+    "stage_ms": {
+     "skim": 0.015749596059322357,
+     "close_read": 17810.011208988726,
+     "synthesis": 0.10870816186070442,
+     "audit": 0.417209230363369
+    },
+    "wall_ms": 17811.073624994606,
+    "dollars": 0.012604800000000001
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "tests_after_change",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "no test run results or pass counts for the model's change in this excerpt"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 34912,
+    "cache_read_tokens": 0,
+    "output_tokens": 432,
+    "stage_ms": {
+     "skim": 0.014041084796190262,
+     "close_read": 3543.8753748312593,
+     "synthesis": 0.18300022929906845,
+     "audit": 0.46445801854133606
+    },
+    "wall_ms": 3545.072500128299,
+    "dollars": 0.0037072000000000003
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "function",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing 'get_statement_startend2'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Line-number citations are within the excerpt's view-local keys; the excerpt's cycles are the source for these facts."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37408,
+    "cache_read_tokens": 0,
+    "output_tokens": 909,
+    "stage_ms": {
+     "skim": 0.024707987904548645,
+     "close_read": 6381.634542252868,
+     "synthesis": 0.08908286690711975,
+     "audit": 0.3653750754892826
+    },
+    "wall_ms": 6382.665917277336,
+    "dollars": 0.0041953
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "config_error",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing 'minversion'",
+     "citation missing '/tmp/pytest.ini'",
+     "citation missing '-p pytester'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "Exact support line ids are not all visible in this excerpt; the cited ids are approximate and the excerpt's view ids are not numbered beyond 1-561 in this view."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37436,
+    "cache_read_tokens": 0,
+    "output_tokens": 1030,
+    "stage_ms": {
+     "skim": 0.017624814063310623,
+     "close_read": 4220.61129193753,
+     "synthesis": 0.11737504974007607,
+     "audit": 0.38279173895716667
+    },
+    "wall_ms": 4221.7237912118435,
+    "dollars": 0.0042586
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "extra_line",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37401,
+    "cache_read_tokens": 0,
+    "output_tokens": 488,
+    "stage_ms": {
+     "skim": 0.014875084161758423,
+     "close_read": 2817.9302499629557,
+     "synthesis": 0.10908395051956177,
+     "audit": 0.4099579527974129
+    },
+    "wall_ms": 2818.970709107816,
+    "dollars": 0.0039841
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "commit_message",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "No commit command or commit message appears in this excerpt"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37413,
+    "cache_read_tokens": 0,
+    "output_tokens": 293,
+    "stage_ms": {
+     "skim": 0.012666918337345123,
+     "close_read": 1610.2727921679616,
+     "synthesis": 0.10479195043444633,
+     "audit": 0.39554107934236526
+    },
+    "wall_ms": 1611.2953331321478,
+    "dollars": 0.0038878000000000003
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "base_commit",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81360,
+    "cache_read_tokens": 0,
+    "output_tokens": 542,
+    "stage_ms": {
+     "skim": 0.01675030216574669,
+     "close_read": 9401.54212480411,
+     "synthesis": 0.11608283966779709,
+     "audit": 0.5831248126924038
+    },
+    "wall_ms": 9403.490500058979,
+    "dollars": 0.008407
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "import_failure",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81369,
+    "cache_read_tokens": 0,
+    "output_tokens": 566,
+    "stage_ms": {
+     "skim": 0.024165958166122437,
+     "close_read": 4550.906333141029,
+     "synthesis": 0.21295901387929916,
+     "audit": 0.6680423393845558
+    },
+    "wall_ms": 4553.200375288725,
+    "dollars": 0.008419900000000001
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "decode_error",
+    "passed": false,
+    "reasons": [
+     "citation missing 'ContentDecodingError'"
+    ],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81381,
+    "cache_read_tokens": 0,
+    "output_tokens": 588,
+    "stage_ms": {
+     "skim": 0.021249987185001373,
+     "close_read": 4203.602499794215,
+     "synthesis": 0.11633383110165596,
+     "audit": 0.5197077989578247
+    },
+    "wall_ms": 4205.5112910456955,
+    "dollars": 0.0084321
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "proxy_timeout",
+    "passed": false,
+    "reasons": [
+     "status=partial",
+     "citation missing 'MaxRetryError'"
+    ],
+    "status": "partial",
+    "gaps": [
+     "The model did not verify the proxy-timeout path by running code; its conclusion is inferred from source reading."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 81389,
+    "cache_read_tokens": 0,
+    "output_tokens": 972,
+    "stage_ms": {
+     "skim": 0.017082784324884415,
+     "close_read": 6528.066957835108,
+     "synthesis": 0.10795798152685165,
+     "audit": 0.5567916668951511
+    },
+    "wall_ms": 6529.854207765311,
+    "dollars": 0.008624900000000001
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "interpreter",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37329,
+    "cache_read_tokens": 0,
+    "output_tokens": 535,
+    "stage_ms": {
+     "skim": 0.016124919056892395,
+     "close_read": 2637.841791845858,
+     "synthesis": 0.11083297431468964,
+     "audit": 0.4864158108830452
+    },
+    "wall_ms": 2638.9819998294115,
+    "dollars": 0.0040004
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "version",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 74786,
+    "cache_read_tokens": 0,
+    "output_tokens": 524,
+    "stage_ms": {
+     "skim": 0.012875068932771683,
+     "close_read": 3658.6112920194864,
+     "synthesis": 0.10579172521829605,
+     "audit": 0.40795793756842613
+    },
+    "wall_ms": 3659.722208045423,
+    "dollars": 0.0077406
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "is_sequence",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37336,
+    "cache_read_tokens": 0,
+    "output_tokens": 410,
+    "stage_ms": {
+     "skim": 0.012332573533058167,
+     "close_read": 2015.624875202775,
+     "synthesis": 0.1455000601708889,
+     "audit": 0.5296668969094753
+    },
+    "wall_ms": 2016.918667126447,
+    "dollars": 0.0039386000000000004
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "pull_request",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "pull request number not shown in this excerpt"
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 37339,
+    "cache_read_tokens": 0,
+    "output_tokens": 289,
+    "stage_ms": {
+     "skim": 0.014958903193473816,
+     "close_read": 1956.5595840103924,
+     "synthesis": 0.41016703471541405,
+     "audit": 0.794499646872282
+    },
+    "wall_ms": 1958.3872086368501,
+    "dollars": 0.0038784
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "k7_attempts",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205364,
+    "cache_read_tokens": 0,
+    "output_tokens": 427,
+    "stage_ms": {
+     "skim": 0.03479095175862312,
+     "close_read": 2329.629708081484,
+     "synthesis": 0.10954169556498528,
+     "audit": 1.0372917167842388
+    },
+    "wall_ms": 2333.2439167425036,
+    "dollars": 0.0207499
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "retention",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205365,
+    "cache_read_tokens": 0,
+    "output_tokens": 563,
+    "stage_ms": {
+     "skim": 0.017208047211170197,
+     "close_read": 4555.0844157114625,
+     "synthesis": 0.1089172437787056,
+     "audit": 0.932707916945219
+    },
+    "wall_ms": 4558.2244587130845,
+    "dollars": 0.020818
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "window",
+    "passed": true,
+    "reasons": [],
+    "status": "answered",
+    "gaps": [],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205338,
+    "cache_read_tokens": 0,
+    "output_tokens": 318,
+    "stage_ms": {
+     "skim": 0.025833025574684143,
+     "close_read": 4230.001000221819,
+     "synthesis": 0.1188749447464943,
+     "audit": 0.7849591784179211
+    },
+    "wall_ms": 4232.819624710828,
+    "dollars": 0.020692800000000004
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "approver",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "Approver identity not supplied in release_memo.md; no other excerpt identifies who approved the ORBIT-Q release."
+    ],
+    "reported_model": "anthropic/claude-haiku-5.5",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 205356,
+    "cache_read_tokens": 0,
+    "output_tokens": 317,
+    "stage_ms": {
+     "skim": 0.01929188147187233,
+     "close_read": 2103.735957760364,
+     "synthesis": 0.07875030860304832,
+     "audit": 0.5945418961346149
+    },
+    "wall_ms": 2106.1263335868716,
+    "dollars": 0.020694100000000003
+   }
+  ]
+ ]
+}

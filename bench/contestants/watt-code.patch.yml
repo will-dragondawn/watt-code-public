@@ -1,0 +1,17 @@
+[
+  {"id": "tool-web", "disabled": true},
+  {"id": "web-search-deepseek", "disabled": true},
+  {"id": "web-fetch-http", "disabled": true},
+  {"id": "web-deepseek-api", "disabled": true},
+  {"insert": [
+    {"id": "watt-code-runtime-host",
+     "name": "${SNAPSHOT}/packages/dsh-plugin/dist/host.js",
+     "config": {"python": "${PYTHON}", "oldHome": "${OLD_HOME}"}},
+    {"id": "preset-watt-code",
+     "name": "@deepseek-ai/dsh-agent-preset",
+     "config": {"id": "watt-code", "name": "Watt Code single-entry agent", "order": 2,
+                "plugins": [{"id": "watt-code-plugin",
+                             "name": "${SNAPSHOT}/packages/dsh-preset-plugin/index.js",
+                             "config": {"oldHome": "${OLD_HOME}"}}]}}
+  ]}
+]

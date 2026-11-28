@@ -1,0 +1,68 @@
+{
+ "v": 2,
+ "name": "长程三库 v1",
+ "parent": null,
+ "source": {
+  "kind": "commit0",
+  "dataset": "wentingzhao/commit0_combined",
+  "dataset_revision": "944c325cf7899ee75dcf3ec3c42a631a253c7737"
+ },
+ "instances": [
+  {
+   "id": "commit-0/dnspython",
+   "repo": "commit-0/dnspython",
+   "original_repo": "rthalley/dnspython",
+   "package": "dns",
+   "base_commit": "a8eb6fe62d930cc42457826b6bfa1724b56e84d0",
+   "src_dir": "dns/",
+   "test_dir": "tests/",
+   "spec_dir": "doc/",
+   "env": {
+    "python": "3.12",
+    "pip": [],
+    "install": "pip install -e .[dev]"
+   }
+  },
+  {
+   "id": "commit-0/dulwich",
+   "repo": "commit-0/dulwich",
+   "original_repo": "jelmer/dulwich",
+   "package": "dulwich",
+   "base_commit": "284c1d4b73a3f921eb1940b9fe154e52e9075af0",
+   "src_dir": "dulwich/",
+   "test_dir": "tests/",
+   "spec_dir": "docs/",
+   "env": {
+    "python": "3.10",
+    "pip": [
+     "gevent",
+     "geventhttpclient",
+     "setuptools>=17.1"
+    ],
+    "install": "pip install -e .[dev]"
+   }
+  },
+  {
+   "id": "commit-0/jinja",
+   "repo": "commit-0/jinja",
+   "original_repo": "pallets/jinja",
+   "package": "jinja2",
+   "base_commit": "264454b5141372a2511aafe9d4c5b3d07f913f0b",
+   "src_dir": "src/jinja2/",
+   "test_dir": "tests/",
+   "spec_dir": "docs/",
+   "env": {
+    "python": "3.10",
+    "pip": [
+     "-r",
+     "requirements/dev.txt",
+     "-r",
+     "requirements/tests.txt"
+    ],
+    "install": "pip install -e ."
+   }
+  }
+ ],
+ "id": "13a3ff5e-3",
+ "sha256": "13a3ff5eb36d37ed77afb34861a31671695ce7d0105dbbe9302a354a18223d29"
+}

@@ -1,0 +1,29 @@
+{
+ "v": 2,
+ "name": "长程 dnspython 单库",
+ "parent": "13a3ff5e-3",
+ "source": {
+  "kind": "commit0",
+  "dataset": "wentingzhao/commit0_combined",
+  "dataset_revision": "944c325cf7899ee75dcf3ec3c42a631a253c7737"
+ },
+ "instances": [
+  {
+   "id": "commit-0/dnspython",
+   "repo": "commit-0/dnspython",
+   "original_repo": "rthalley/dnspython",
+   "package": "dns",
+   "base_commit": "a8eb6fe62d930cc42457826b6bfa1724b56e84d0",
+   "src_dir": "dns/",
+   "test_dir": "tests/",
+   "spec_dir": "doc/",
+   "env": {
+    "python": "3.12",
+    "pip": [],
+    "install": "pip install -e .[dev]"
+   }
+  }
+ ],
+ "id": "18139e7b-1",
+ "sha256": "18139e7bd685b861066fbcfda29632a1b41a4e831c21579839132d1eae495b0e"
+}

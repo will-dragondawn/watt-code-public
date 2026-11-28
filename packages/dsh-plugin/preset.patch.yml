@@ -1,0 +1,48 @@
+# Template: scripts/deploy.sh fills <WATT_CODE_ROOT>, <RUNTIME_PYTHON> and
+# <OLD_DSH_HOME> and writes the result into the profile as cordis.patch.yml.
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- insert:
+    - id: watt-code-runtime-host
+      name: '<WATT_CODE_ROOT>/packages/dsh-plugin/dist/host.js'
+      config:
+        python: <RUNTIME_PYTHON>
+        oldHome: <OLD_DSH_HOME>
+    - id: preset-watt-code
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: watt-code
+        name: Watt Code single-entry agent
+        order: 2
+        plugins:
+          - id: watt-code-plugin
+            name: '<WATT_CODE_ROOT>/packages/dsh-preset-plugin/index.js'
+            config:
+              oldHome: <OLD_DSH_HOME>
+- id: agent-preset-registry
+  config:
+    default: watt-code
+# preset-agnostic R1: the profile keeps only presets that carry the Watt Code
+# plugin, so every session here is a Watt Code session.
+- id: preset-standard
+  disabled: true
+- id: preset-ptc
+  disabled: true
+- id: preset-minimal
+  disabled: true
+- id: preset-cordis
+  disabled: true
+# runtime-permissions R9: a runtime cannot start under read-only, so the
+# selector and /permission offer only these two (the patch replaces the whole
+# config; both entries as the base bundle has them). No defaultPreset here: a
+# patch that sets it locks the default in Settings.
+- id: permission
+  config:
+    presets:
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never

@@ -1,0 +1,8 @@
+[project]
+name = "watt-code-runtime"
+version = "0.0.0"
+description = "Persistent Python runtime behind the watt-code plugin's single execute_code entry."
+requires-python = "==3.14.*"
+
+[tool.ruff.lint]
+select = ["F", "I"]

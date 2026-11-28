@@ -1,0 +1,50 @@
+# OS and editor artifacts
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local secrets; keep shareable environment templates trackable
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Local DSH runtime state and linked worktrees
+/.dsh/
+/.worktrees/
+/.claude/worktrees/
+
+# JavaScript / TypeScript dependencies and generated output
+node_modules/
+.pnpm-store/
+dist/
+build/
+*.tsbuildinfo
+
+# Python environments, bytecode, packaging, and tooling caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Test reports, coverage, and logs
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+playwright-report/
+test-results/
+*.log
+

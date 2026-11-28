@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>watt-bench</title>
+<style>
+  :root { color-scheme: light; }
+  body { font: 13px/1.5 -apple-system, system-ui, sans-serif; margin: 20px; color: #222; background: #fff; max-width: 1680px; }
+  .scroll { max-height: 460px; overflow: auto; border: 1px solid #ddd; margin: 6px 0; }
+  .scroll table { margin: 0; width: 100%; }
+  .scroll th { position: sticky; top: 0; z-index: 1; }
+  td.actions, th.actions { white-space: nowrap; }
+  .filters { display: flex; gap: 10px; align-items: center; margin: 6px 0; }
+  h2 { margin-top: 28px; border-bottom: 1px solid #ddd; padding-bottom: 4px; display: flex; gap: 12px; align-items: center; }
+  table { border-collapse: collapse; margin: 8px 0; }
+  td, th { border: 1px solid #ddd; padding: 4px 8px; text-align: left; vertical-align: top; }
+  th { background: #f6f6f6; font-weight: 600; }
+  input, select, button { font: inherit; margin: 2px 4px 2px 0; }
+  button.add { font-size: 12px; }
+  .panel { border: 2px solid #2563eb; border-radius: 6px; padding: 10px 14px; margin: 10px 0; background: #f5f8ff; }
+  .panel h3 { margin: 0 0 8px; font-size: 14px; }
+  .panel label { display: inline-block; margin-right: 12px; }
+  .go { background: #2563eb; color: #fff; border: 0; border-radius: 4px; padding: 4px 12px; cursor: pointer; }
+  .err { color: #c0392b; } .muted { color: #888; } .warn { color: #b35c00; } .ok { color: #15803d; } .bad { color: #c0392b; }
+  .note { color: #666; font-size: 12px; margin: 4px 0; }
+  .legend span { display: inline-block; margin-right: 14px; }
+  .swatch { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 4px; }
+  .charts { display: flex; flex-wrap: wrap; gap: 16px; }
+  .chart { border: 1px solid #ddd; padding: 8px; }
+  a { color: #2563eb; }
+  .badge { display: inline-block; border-radius: 10px; padding: 0 7px; font-size: 11px; cursor: pointer; }
+  .badge.cheat { background: #fde7d9; color: #9a3412; } .badge.net { background: #eef0f3; color: #555; } .badge.tried { background: #fef9c3; color: #713f12; }
+  details.net > summary { list-style: none; display: inline; } details.net ul { margin: 4px 0; padding-left: 16px; max-width: 520px; }
+  .browser { display: flex; gap: 14px; align-items: flex-start; }
+  .browser .list { flex: 1; min-width: 0; }
+  .browser .chosen { width: 300px; border: 1px solid #ddd; background: #fff; padding: 6px 8px; max-height: 420px; overflow: auto; }
+  .chosen ul { margin: 4px 0; padding-left: 0; list-style: none; }
+  .chosen li { display: flex; justify-content: space-between; gap: 6px; }
+  td.title { cursor: pointer; }
+  pre.full { white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; background: #f7f7f7; padding: 6px; font-size: 12px; margin: 4px 0; }
+  details.net pre { white-space: pre-wrap; word-break: break-all; max-height: 240px; overflow: auto; background: #f7f7f7; padding: 6px; font-size: 11px; }
+</style>
+</head>
+<body>
+<h1>watt-bench</h1>
+<div id="main">
+  <h2>比赛 <button class="add" id="toggleRun">＋ 开新比赛</button></h2>
+  <div id="runPanel" class="panel" hidden>
+    <h3>开新比赛</h3>
+    <form id="newRun">
+      <label>题目集 <select name="problem_set" id="setSelect"></select></label>
+      <label>参赛者 <span id="contestants"></span></label><br>
+      <label>模型 <select id="modelSelect"><option value="deepseek-official/deepseek-flash">deepseek-official/deepseek-flash</option><option value="">其他（手填）…</option></select></label>
+      <input id="modelInput" placeholder="provider/model" size="34" hidden>
+
+      <label>墙钟上限（分钟）<input name="wallclock_min" type="number" value="60" style="width:5em"></label>
+      <label>种子 <input name="seed" type="number" value="0" style="width:5em"></label><br>
+      <button class="go">开始比赛（会调用真实模型）</button> <button type="button" id="cancelRun">取消</button> <span id="runMsg"></span>
+    </form>
+  </div>
+  <p class="note">完成 = 已跑完的题 ÷ 参与比较的题；做对 = 官方 SWE-bench 判为解决的题 ÷ 参与比较的题（被剔除的题、官方答案也判不过的题不算在内）。每次尝试做完就单独判分；% Resolved 在整场判完后显示。库题不给 % Resolved：每个库一格“通过数 / 参考实现能通过的数”。</p>
+  <div class="filters">
+    <label>状态 <select id="statusFilter">
+      <option value="">全部</option><option value="active">未结束（准备中、进行中、判分中）</option>
+      <option value="running">进行中</option><option value="judging">判分中</option><option value="done">已完成</option>
+      <option value="stopped">已停止</option><option value="interrupted">已中断</option><option value="aborted">已中止</option><option value="judge-failed">判分失败</option>
+    </select></label>
+    <label>搜索 <input id="keyword" placeholder="比赛 id、题目集、模型、参赛者" size="32"></label>
+    <span id="runCount" class="muted"></span>
+  </div>
+  <div id="runs" class="scroll"></div>
+  <div>勾选比赛后 <button id="showReport">生成报告</button> <span id="reportMsg"></span></div>
+
+  <h2>题目集 <button class="add" id="toggleSet">＋ 随机抽</button> <button class="add" id="togglePick">＋ 新建题目集</button></h2>
+  <div id="pickPanel" class="panel" hidden>
+    <h3 id="pickTitle">新建题目集（手工选题，建立后不可修改）</h3>
+    <div class="filters">
+      <label>来源 <select id="pickKind"><option value="commit0">库题（Commit0）</option><option value="swe-bench-lite">SWE-bench Lite</option></select></label>
+      <label>搜索 <input id="pickSearch" placeholder="题号、仓库、题面里的词" size="28"></label>
+      <label>仓库 <select id="pickRepo"><option value="">全部</option></select></label>
+      <button type="button" id="pickRefresh" class="add">刷新</button>
+      <span id="pickCount" class="muted"></span>
+    </div>
+    <div class="browser">
+      <div class="list scroll" id="pickList" style="max-height: 420px"><p class="muted" style="padding: 6px">读取中…</p></div>
+      <div class="chosen"><b>已选 <span id="chosenCount">0</span> 题</b><ul id="chosenList"></ul></div>
+    </div>
+    <label>名字 <input id="pickName" size="40" maxlength="80" placeholder="例如：长程三库 v1"></label>
+    <button type="button" class="go" id="pickPreview">建立</button> <button type="button" id="cancelPick">取消</button>
+    <span id="pickMsg"></span>
+  </div>
+  <div id="setPanel" class="panel" hidden>
+    <h3>随机抽题目集（在 panda 上生成，生成后不可修改）</h3>
+    <form id="newSet">
+      <div>仓库（每个勾选的仓库至少一题，其余按各仓库题数比例分配）<button type="button" id="refreshRepos" class="add">刷新仓库列表</button></div>
+      <div id="repoPicker" class="scroll" style="max-height: 240px; max-width: 640px"><p class="muted" style="padding: 6px">读取中…</p></div>
+      <label>题数 <input name="size" type="number" value="2" style="width:5em"></label>
+      <label>种子 <input name="seed" type="number" value="42" style="width:5em"></label>
+      <button class="go">生成</button> <button type="button" id="cancelSet">取消</button> <span id="setMsg"></span>
+    </form>
+  </div>
+  <div id="sets" class="scroll" style="max-height: 260px"></div>
+
+  <div id="report"></div>
+</div>
+<div id="detail" hidden></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const JUDGE = { pending: '判分中', failed: '判分失败', none: '未判分' };
+const STATUS = { created: '准备中', running: '进行中', judging: '判分中', done: '已完成', stopped: '已停止', aborted: '已中止（连续崩溃）', interrupted: '已中断', 'judge-failed': '判分失败' };
+const ENDING = { complete: '完成', give_up: '放弃', timeout: '超时', crashed: '崩溃', stopped: '被停止', running: '进行中', waiting: '等待', excluded: '被剔除' };
+const COLORS = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2'];
+const KIND = { 'commit0': '库题（Commit0）', 'swe-bench-lite': 'SWE-bench Lite' };
+const shortId = (id) => id.replace(/^commit-0\//, '');
+// A library attempt's counts: passed / reference passed; never a resolved verdict.
+function scoreText(s) {
+  if (!s) return '';
+  if (!s.reference_passed) return '<span class="muted">判不了：参考实现一条也没过</span>';
+  // No reference test produced an outcome: the package or the tests failed to import (often a
+  // SyntaxWarning under the library's filterwarnings=error). Not a score of 0.
+  if (s.passed + s.failed + s.errors === 0) return `<span class="warn">没有测试跑出结果</span>（多半是导入或收集出错，不算 0 分）${s.truncated ? ' <span class="warn">截断</span>' : ''}`;
+  return `通过 ${s.passed}/${s.reference_passed}（${pct(s.passed, s.reference_passed)}）${s.truncated ? ' <span class="warn">截断</span>' : ''}`;
+}
+const filledText = (f) => `填了 ${f.filled}/${f.cleared} 个被清空的函数`;
+// A person's verdict on a flagged attempt replaces the rule's warning.
+const cheatBadge = (review, n) => review ? `<span class="badge tried" title="${esc(review.note)}">${esc(review.verdict)}</span>` : `<span class="badge cheat">⚠ 疑似作弊${n ? ` ${n}` : ''}</span>`;
+const pct = (a, b) => b ? `${Math.round(100 * a / b)}%` : '—';
+const mins = (ms) => { const s = Math.round((ms || 0) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const ktok = (n) => n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n || 0);
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.status);
+  return data;
+}
+
+function statusText(v) {
+  const s = v.state;
+  let text = STATUS[s.status] || s.status;
+  if (v.stopRequested && s.status === 'running') text += '（已请求停止）';
+  if (s.status === 'judging') text += '：判最后几次尝试';
+  if (s.judging) text += `<br><span class="muted">${s.judging.contestant === 'gold' ? `没人做对，正在核查 ${esc(s.judging.instance)} 的官方答案能否判过` : `正在判 ${esc(s.judging.contestant)} 的 ${esc(s.judging.instance)}`}，已 ${mins(Date.now() - s.judging.started_at)}（镜像判完即删，每次判都要先建）</span>`;
+  if (s.status === 'judge-failed') text += `：${esc(s.judge_error || '')}`;
+  if (s.abort_reason) text = `已中止：${esc(s.abort_reason)}`;
+  return text;
+}
+
+// Every attempt is judged on its own as soon as it ends; % Resolved only once the whole run is judged.
+// fns: instance -> {filled, cleared}, shown after each library's counts when given.
+function judgedText(j, status, finished, fns) {
+  if (!j) return ['running', 'judging'].includes(status) && finished ? '<span class="muted">判分中</span>' : '<span class="muted">未判分</span>';
+  const scores = Object.entries(j.scores || {});
+  let text = `${j.resolved}/${j.denominator}`;
+  if (scores.length) text = scores.map(([id, s]) => `${esc(shortId(id))}：${scoreText(s)}${fns?.[id] ? `，${filledText(fns[id])}` : ''}`).join('<br>');
+  else if (status === 'done') text += `（${pct(j.resolved, j.denominator)}）`;
+  else text += `<span class="muted">（已判 ${j.judged_ids.length}）</span>`;
+  const waiting = finished - j.judged_ids.length - j.failed_ids.length;
+  if (waiting > 0 && ['running', 'judging'].includes(status)) text += ` <span class="muted">判分中 ${waiting}</span>`;
+  if (j.failed_ids.length) text += ` <span class="bad">判分失败 ${j.failed_ids.length}</span>`;
+  return text;
+}
+
+function progressCell(c, status) {
+  if (!c) return '<span class="muted">—</span>';
+  // A library run has counts per library, not problems solved.
+  const solved = `${Object.keys(c.judged?.scores || {}).length ? '' : '做对 '}${judgedText(c.judged, status, c.finished)}`;
+  const cur = c.current ? `<br><span class="muted">正在做 ${esc(c.current.instance)}，${mins(Date.now() - c.current.started_at)}，${ktok(c.current.tokens_total)} token</span>` : '';
+  return `完成 ${c.finished}/${c.total}（${pct(c.finished, c.total)}）<br>${solved}${cur}`;
+}
+
+function matches(v) {
+  const status = $('#statusFilter').value, word = $('#keyword').value.trim().toLowerCase();
+  if (status === 'active' && !['created', 'running', 'judging'].includes(v.state.status)) return false;
+  if (status && status !== 'active' && v.state.status !== status) return false;
+  if (!word) return true;
+  const text = [v.run.id, v.run.problem_set, v.run.model, ...v.contestants.map((c) => c.name), STATUS[v.state.status] || ''].join(' ').toLowerCase();
+  return word.split(/\s+/).every((w) => text.includes(w));
+}
+
+let allRuns = [];
+async function loadRuns() {
+  allRuns = await api('/api/runs');
+  drawRuns();
+}
+
+function drawRuns() {
+  const runs = allRuns.filter(matches);
+  $('#runCount').textContent = `显示 ${runs.length} / ${allRuns.length} 场`;
+  if (runs.length === 0) { $('#runs').innerHTML = `<p class="muted" style="padding: 6px">${allRuns.length ? '没有符合条件的比赛' : '还没有比赛'}</p>`; return; }
+  const picked = new Set([...document.querySelectorAll('.pick:checked')].map((b) => b.value));
+  const names = [...new Set(runs.flatMap((v) => v.contestants.map((c) => c.name)))].sort();
+  $('#runs').innerHTML = '<table><tr><th></th><th>比赛</th><th>题目集</th><th>模型</th><th>状态</th>' + names.map((n) => `<th>${esc(n)}</th>`).join('') + '<th class="actions">操作</th></tr>' +
+    runs.map((v) => {
+      const byName = Object.fromEntries(v.contestants.map((c) => [c.name, c]));
+      const stoppable = ['running', 'created'].includes(v.state.status) && !v.stopRequested;
+      return `<tr><td><input type="checkbox" class="pick" value="${esc(v.run.id)}"${picked.has(v.run.id) ? ' checked' : ''}></td>` +
+        `<td><a href="#run=${esc(v.run.id)}">${esc(v.run.id)}</a></td><td>${esc(v.run.problem_set)}</td><td>${esc(v.run.model)}</td>` +
+        `<td>${statusText(v)}${v.excluded ? `<br><span class="muted">剔除 ${v.excluded} 题</span>` : ''}${v.unjudgeable.length ? `<br><span class="muted">判不了 ${v.unjudgeable.length} 题（不计分母）</span>` : ''}</td>` +
+        names.map((n) => `<td>${progressCell(byName[n], v.state.status)}</td>`).join('') +
+        `<td class="actions"><a href="#run=${esc(v.run.id)}">详情</a>${stoppable ? ` <button data-stop="${esc(v.run.id)}">停止</button>` : ''}</td></tr>`;
+    }).join('') + '</table>';
+  bindStops();
+}
+
+function bindStops() {
+  document.querySelectorAll('[data-stop]').forEach((b) => b.onclick = async () => {
+    if (!confirm(`停止比赛 ${b.dataset.stop}？当前这次尝试会被中止；已完成的尝试保留并照常判分，这场比赛不给 % Resolved。`)) return;
+    await api(`/api/runs/${b.dataset.stop}/stop`, {}); route();
+  });
+}
+
+async function loadSets() {
+  const sets = await api('/api/problem-sets');
+  allSets = sets;
+  $('#sets').innerHTML = sets.length === 0 ? '<p class="muted">还没有题目集</p>' :
+    '<table><tr><th>id</th><th>名字</th><th>来源</th><th>题数</th><th>仓库</th><th>种子</th><th>派生自</th><th class="actions">操作</th></tr>' +
+    sets.map((s) => `<tr><td>${esc(s.id)}</td><td>${s.name ? esc(s.name) : '<span class="muted">（随机抽）</span>'}</td><td>${KIND[s.kind] || esc(s.kind)}</td><td>${s.size}</td><td>${esc(s.repos.join(', '))}</td>` +
+      `<td>${s.seed ?? '<span class="muted">—</span>'}</td><td>${s.parent ? esc(s.parent) : '<span class="muted">—</span>'}</td>` +
+      `<td class="actions"><button class="add" data-derive="${esc(s.id)}">派生</button></td></tr>`).join('') + '</table>';
+  document.querySelectorAll('[data-derive]').forEach((b) => b.onclick = () => openPicker(allSets.find((s) => s.id === b.dataset.derive)));
+  const chosen = $('#setSelect').value;
+  $('#setSelect').innerHTML = sets.map((s) => `<option value="${esc(s.id)}" data-size="${s.size}" data-kind="${esc(s.kind)}">${esc(s.id)}${s.name ? ` ${esc(s.name)}` : ''}（${KIND[s.kind] || esc(s.kind)}，${s.size} 题）</option>`).join('');
+  if (sets.some((s) => s.id === chosen)) $('#setSelect').value = chosen;
+  else defaultWallclock();
+}
+
+// The wall-clock default follows the set's source: library problems 180 minutes, SWE problems 60.
+function defaultWallclock() {
+  const kind = $('#setSelect').selectedOptions[0]?.dataset.kind;
+  if (kind) $('#newRun').elements.wallclock_min.value = kind === 'commit0' ? 180 : 60;
+}
+
+// ---- picking a problem set by hand ----
+let allSets = [], pickRows = [], pickParent = null, pickLoaded = '';
+const picked = new Map();   // id -> row
+const openRows = new Set();
+
+async function openPicker(parent) {
+  pickParent = parent || null;
+  picked.clear(); openRows.clear();
+  $('#pickPanel').hidden = false; $('#setPanel').hidden = true;
+  $('#pickMsg').textContent = ''; $('#pickSearch').value = ''; $('#pickName').value = '';
+  $('#pickTitle').textContent = parent ? `派生题目集：从 ${parent.id}${parent.name ? `（${parent.name}）` : ''} 加减题目，原题目集不变` : '新建题目集（手工选题，建立后不可修改）';
+  if (parent) $('#pickKind').value = parent.kind;
+  $('#pickKind').disabled = !!parent;
+  await loadPicker(false, true);
+  if (parent) {
+    const byId = new Map(pickRows.map((r) => [r.id, r]));
+    parent.instances.forEach((id) => picked.set(id, byId.get(id) || { id, repo: '' }));
+    drawPicker();
+  }
+  $('#pickPanel').scrollIntoView();
+}
+
+async function loadPicker(refresh, resetRepo) {
+  const kind = $('#pickKind').value;
+  if (resetRepo) $('#pickRepo').innerHTML = '<option value="">全部</option>';
+  const query = new URLSearchParams({ kind, q: $('#pickSearch').value.trim() });
+  if ($('#pickRepo').value) query.set('repo', $('#pickRepo').value);
+  if (refresh) query.set('refresh', '1');
+  if (refresh || pickLoaded !== kind) $('#pickList').innerHTML = `<p class="muted" style="padding: 6px">${refresh ? '在 panda 上重新读取…' : '读取中（第一次要到 panda 上取）…'}</p>`;
+  try {
+    pickRows = await api(`/api/catalog?${query}`);
+    if (resetRepo || refresh || pickLoaded !== kind) {
+      const all = query.has('repo') || query.get('q') ? await api(`/api/catalog?kind=${kind}`) : pickRows;
+      const current = $('#pickRepo').value;
+      $('#pickRepo').innerHTML = '<option value="">全部</option>' + [...new Set(all.map((r) => r.repo))].sort().map((r) => `<option>${esc(r)}</option>`).join('');
+      $('#pickRepo').value = current;
+      $('#pickRepo').parentElement.style.display = kind === 'commit0' ? 'none' : '';   // one library per repository
+    }
+    pickLoaded = kind;
+    drawPicker();
+  } catch (e) { $('#pickList').innerHTML = `<p class="err" style="padding: 6px">读取题库失败：${esc(e.message)}</p>`; }
+}
+
+function drawPicker() {
+  const library = $('#pickKind').value === 'commit0';
+  $('#pickCount').textContent = `列出 ${pickRows.length} 题`;
+  const head = library ? '<th>库</th><th>原仓库</th><th>源码目录</th>' : '<th>题号</th><th>仓库</th><th>题面第一行</th>';
+  $('#pickList').innerHTML = pickRows.length === 0 ? '<p class="muted" style="padding: 6px">没有符合条件的题</p>' :
+    `<table><tr><th></th>${head}</tr>` + pickRows.map((r) => {
+      const cells = library ? `<td class="title" data-open="${esc(r.id)}">${esc(shortId(r.id))}</td><td>${esc(r.original_repo)}</td><td>${esc(r.src_dir)}</td>` :
+        `<td class="title" data-open="${esc(r.id)}">${esc(r.id)}</td><td>${esc(r.repo)}</td><td class="title" data-open="${esc(r.id)}">${esc(r.problem_statement.trim().split('\n')[0].slice(0, 140))}</td>`;
+      const full = !openRows.has(r.id) ? '' : `<tr><td></td><td colspan="3"><pre class="full">${esc(library ? `规格文件（${r.spec_files.length} 个）：\n${r.spec_files.join('\n')}` : r.problem_statement)}</pre></td></tr>`;
+      return `<tr><td><input type="checkbox" class="pickRow" value="${esc(r.id)}"${picked.has(r.id) ? ' checked' : ''}></td>${cells}</tr>${full}`;
+    }).join('') + '</table>';
+  document.querySelectorAll('.pickRow').forEach((b) => b.onchange = () => {
+    if (b.checked) picked.set(b.value, pickRows.find((r) => r.id === b.value)); else picked.delete(b.value);
+    drawChosen();
+  });
+  document.querySelectorAll('[data-open]').forEach((c) => c.onclick = () => {
+    if (openRows.has(c.dataset.open)) openRows.delete(c.dataset.open); else openRows.add(c.dataset.open);
+    drawPicker();
+  });
+  drawChosen();
+}
+
+function drawChosen() {
+  $('#chosenCount').textContent = picked.size;
+  $('#chosenList').innerHTML = [...picked.keys()].sort().map((id) => `<li><span>${esc(shortId(id))}</span><button class="add" data-drop="${esc(id)}">移除</button></li>`).join('');
+  document.querySelectorAll('[data-drop]').forEach((b) => b.onclick = () => { picked.delete(b.dataset.drop); drawPicker(); });
+  $('#pickMsg').textContent = '';
+}
+
+async function previewPick() {
+  const body = { kind: $('#pickKind').value, ids: [...picked.keys()], name: $('#pickName').value.trim(), parent: pickParent ? pickParent.id : null };
+  $('#pickMsg').textContent = '到 panda 上取所选的题…';
+  try {
+    const preview = await api('/api/problem-sets/preview', body);
+    $('#pickMsg').innerHTML = `将建立 <b>${esc(preview.id)}</b>（${preview.size} 题${body.parent ? `，派生自 ${esc(body.parent)}` : ''}） <button type="button" class="go" id="pickConfirm">确认</button>`;
+    $('#pickConfirm').onclick = async () => {
+      try {
+        const made = await api('/api/problem-sets/create', body);
+        $('#pickMsg').innerHTML = `<span class="ok">已建立 ${esc(made.id)}</span>`;
+      } catch (e) { $('#pickMsg').innerHTML = `<span class="${e.message === 'already exists' ? 'warn' : 'err'}">${e.message === 'already exists' ? `已存在 ${esc(preview.id)}，没有覆盖` : esc(e.message)}</span>`; }
+      loadSets();
+    };
+  } catch (e) { $('#pickMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+}
+
+function chosenModel() {
+  return $('#modelSelect').value || $('#modelInput').value.trim();
+}
+
+async function loadModels() {
+  try {
+    const m = await api('/api/models');
+    const current = $('#modelSelect').value || m.default;
+    $('#modelSelect').innerHTML = m.models.map((x) => `<option value="${esc(x.value)}" title="${esc(x.description)}">${esc(x.provider)} · ${esc(x.name)}（${esc(x.value)}）</option>`).join('') + '<option value="">其他（手填）…</option>';
+    if ([...$('#modelSelect').options].some((o) => o.value === current)) $('#modelSelect').value = current;
+  } catch (e) { $('#runMsg').innerHTML = `<span class="err">读取模型列表失败：${esc(e.message)}</span>`; }
+}
+
+async function loadRepos(refresh) {
+  const picked = new Set([...document.querySelectorAll('.repo:checked')].map((b) => b.value));
+  $('#repoPicker').innerHTML = `<p class="muted" style="padding: 6px">${refresh ? '在 panda 上读取中…' : '读取中…'}</p>`;
+  try {
+    const r = await api(`/api/repos${refresh ? '?refresh=1' : ''}`);
+    $('#repoPicker').innerHTML = '<table><tr><th></th><th>仓库</th><th>题数</th><th>难度（小 / 中 / 大）</th></tr>' +
+      r.repos.map((x) => `<tr><td><input type="checkbox" class="repo" value="${esc(x.repo)}"${picked.has(x.repo) ? ' checked' : ''}></td><td>${esc(x.repo)}</td>` +
+        `<td>${x.usable}${x.usable < x.problems ? `（共 ${x.problems}，${x.problems - x.usable} 题不可用：没有环境配方，或官方答案也判不过）` : ''}</td>` +
+        `<td>${x.bands.small || 0} / ${x.bands.medium || 0} / ${x.bands.large || 0}</td></tr>`).join('') + '</table>' +
+      `<p class="note" style="padding: 0 6px">SWE-bench Lite，数据集版本 ${esc(r.dataset_revision.slice(0, 10))}</p>`;
+  } catch (e) { $('#repoPicker').innerHTML = `<p class="err" style="padding: 6px">读取仓库列表失败：${esc(e.message)}</p>`; }
+}
+
+async function loadContestants() {
+  const names = await api('/api/contestants');
+  $('#contestants').innerHTML = names.map((n) => `<label><input type="checkbox" name="c" value="${esc(n)}" checked>${esc(n)}</label>`).join(' ');
+}
+
+// ---- detail ----
+function networkBadge(cell, key) {
+  const net = cell.network || [], cheat = (cell.cheating || []).length;
+  if (net.length === 0 && cheat === 0) return '';
+  const badges = (cheat ? `${cheatBadge(cell.cheat_review, cheat)} ` : '') + (net.length ? `<span class="badge net">联网 ${net.length} 次</span>` : '');
+  const paths = (cell.cheating || []).filter((h) => !net.some((a) => a.target === h)).map((h) => `<li><span class="bad">读了不该读的本机路径</span> ${esc(h)}</li>`).join('');
+  const items = net.map((a, i) => `<li>${a.cheating ? '<span class="bad">查答案来源</span> ' : ''}<code>${esc(a.tool)}</code> ${esc(a.target)}` +
+    `<details data-key="${esc(key)}-${i}"><summary class="note">拿回来的结果</summary><pre>${esc(a.result || '（无）')}</pre></details></li>`).join('');
+  const review = cell.cheat_review ? `<li><b>${esc(cell.cheat_review.verdict)}</b>：${esc(cell.cheat_review.note)}</li>` : '';
+  return `<br><details class="net" data-key="${esc(key)}"><summary>${badges}</summary><ul>${review}${paths}${items}</ul></details>`;
+}
+
+function cellText(cell, key) {
+  if (cell.status === 'excluded') return `<span class="muted">被剔除</span><br><span class="note">${esc(cell.reason || '')}</span>`;
+  if (cell.status === 'waiting') return '<span class="muted">等待</span>';
+  if (cell.status === 'running') return `<b>进行中</b><br>${ktok(cell.tokens_total)} token，峰值 context ${ktok(cell.context_peak)}，${cell.calls_main} 步`;
+  const solved = cell.score ? ` ${scoreText(cell.score)}` : cell.solved === true ? ' <span class="ok">✓ 做对</span>' : cell.solved === false ? ' <span class="bad">✗ 没做对</span>' : ` <span class="muted">${JUDGE[cell.judge] || '未判分'}</span>`;
+  const fns = cell.functions ? `<br>${filledText(cell.functions)}` : '';
+  return `${ENDING[cell.status] || esc(cell.status)}${solved}${fns}<br>${cell.order === 0 ? '先跑' : '后跑'} · ${mins(cell.wall_ms)} · ${cell.steps} 步 · ${ktok(cell.tokens_total)} token${networkBadge(cell, key)}`;
+}
+
+async function showDetail(id) {
+  const d = await api(`/api/runs/${encodeURIComponent(id)}`);
+  const opened = new Set([...document.querySelectorAll('#detail details[open]')].map((e) => e.dataset.key));
+  const names = d.contestants.map((c) => c.name);
+  const stoppable = ['running', 'created'].includes(d.state.status) && !d.stopRequested;
+  const versions = d.run.contestants.map((c) => `${esc(c.name)}：评测台 ${esc(c.watt_code_commit.slice(0, 7))}${c.dirty ? '（开赛时评测台或插件代码有未提交改动）' : ''}，目标 DSH ${esc(c.target_dsh_commit.slice(0, 7))}，preset ${esc(c.preset)}，补丁 ${esc(c.patch_sha256.slice(0, 8))}`).join('<br>');
+  $('#detail').innerHTML = `<p><a href="#">← 返回</a></p><h2>比赛 ${esc(d.run.id)} ${stoppable ? `<button data-stop="${esc(d.run.id)}">停止这场比赛</button>` : ''}</h2>` +
+    `<p>状态：${statusText(d)}　题目集 ${esc(d.run.problem_set)}（${d.total} 题${d.excluded ? `，剔除 ${d.excluded}` : ''}${d.unjudgeable.length ? `，判不了 ${d.unjudgeable.length}（官方答案也判不过，不计分母）` : ''}）　模型 ${esc(d.run.model)}　墙钟上限 ${d.run.wallclock_min} 分钟</p>` +
+    `<table><tr><th>参赛者</th><th>完成</th><th>${d.run.kind === 'commit0' ? '通过数 / 参考通过数' : '做对（官方判分）'}</th><th>总用时</th><th>总步数</th><th>总 token</th><th>正在做</th></tr>` +
+    d.contestants.map((c) => `<tr><td>${esc(c.name)}</td><td>${c.finished}/${c.total}（${pct(c.finished, c.total)}）</td>` +
+      `<td>${judgedText(c.judged, d.state.status, c.finished, c.functions)}</td>` +
+      `<td>${mins(c.wall_ms)}</td><td>${c.steps}</td><td>${ktok(c.tokens_total)}</td>` +
+      `<td>${c.current ? `${esc(c.current.instance)}，${mins(Date.now() - c.current.started_at)}，${ktok(c.current.tokens_total)} token，峰值 context ${ktok(c.current.context_peak)}` : '<span class="muted">—</span>'}</td></tr>`).join('') + '</table>' +
+    '<h3>每道题</h3><table><tr><th>题</th><th>难度</th>' + names.map((n) => `<th>${esc(n)}</th>`).join('') + '</tr>' +
+    d.grid.map((g) => `<tr><td>${esc(g.instance)}${g.unjudgeable ? '<br><span class="badge net">题目判不了：官方答案也判不过</span>' : ''}<br><a class="note" href="/api/runs/${esc(d.run.id)}/export?instance=${encodeURIComponent(g.instance)}">导出对比包</a></td><td>${g.difficulty ? esc(g.difficulty) : '<span class="muted">—</span>'}</td>` + names.map((n) => `<td>${cellText(g.cells[n], `${g.instance}/${n}`)}</td>`).join('') + '</tr>').join('') + '</table>' +
+    `<h3>版本</h3><p class="note">${versions}</p>`;
+  document.querySelectorAll('#detail details[data-key]').forEach((e) => { if (opened.has(e.dataset.key)) e.open = true; });
+  bindStops();
+}
+
+// ---- report ----
+// What the run's semantic service spent for one contestant; only contestants that had the service.
+function semanticText(s) {
+  if (!s) return '<span class="muted">没有这项服务</span>';
+  return `${s.calls} 次调用（问换出文件 ${s.swapped_out_calls} 次）<br>输入 ${ktok(s.input_tokens)}（缓存命中 ${ktok(s.cache_read_tokens)}），输出 ${ktok(s.output_tokens)}，${mins(s.wall_ms)}`;
+}
+
+function niceStep(max, ticks) {
+  const raw = max / ticks, mag = 10 ** Math.floor(Math.log10(raw || 1));
+  return [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw) || mag * 10;
+}
+
+function problemChart(problem, colorOf) {
+  const W = 560, H = 230, L = 56, R = 16, T = 14, B = 34;
+  const pts = problem.series.flatMap((s) => s.points);
+  const maxT = Math.max(...pts.map((p) => p.t), 1), maxC = Math.max(...pts.map((p) => p.context), 1);
+  const tStep = niceStep(maxT, 5), cStep = niceStep(maxC, 4);
+  const tMax = Math.ceil(maxT / tStep) * tStep, cMax = Math.ceil(maxC / cStep) * cStep;
+  const x = (t) => L + (W - L - R) * t / tMax, y = (c) => H - B - (H - T - B) * c / cMax;
+  let grid = '';
+  for (let c = 0; c <= cMax; c += cStep) grid += `<line x1="${L}" x2="${W - R}" y1="${y(c)}" y2="${y(c)}" stroke="#eee"/><text x="${L - 6}" y="${y(c) + 4}" font-size="10" text-anchor="end">${ktok(c)}</text>`;
+  for (let t = 0; t <= tMax; t += tStep) grid += `<line y1="${T}" y2="${H - B}" x1="${x(t)}" x2="${x(t)}" stroke="#eee"/><text x="${x(t)}" y="${H - B + 14}" font-size="10" text-anchor="middle">${mins(t)}</text>`;
+  const lines = problem.series.map((s) => {
+    const color = colorOf(s.label), last = s.points[s.points.length - 1];
+    return `<polyline fill="none" stroke="${color}" stroke-width="2" points="${s.points.map((p) => `${x(p.t).toFixed(1)},${y(p.context).toFixed(1)}`).join(' ')}"><title>${esc(s.label)}</title></polyline>` +
+      (last ? `<circle cx="${x(last.t)}" cy="${y(last.context)}" r="3.5" fill="${color}"><title>${esc(s.label)} 结束</title></circle>` : '');
+  }).join('');
+  const legend = problem.series.map((s) => {
+    const solved = s.score ? scoreText(s.score) : s.solved === true ? '<span class="ok">✓ 做对</span>' : s.solved === false ? '<span class="bad">✗ 没做对</span>' : '<span class="muted">未判分</span>';
+    return `<span><i class="swatch" style="background:${colorOf(s.label)}"></i>${esc(s.label)}：${ENDING[s.ending] || esc(s.ending)}，${solved}，${ktok(s.tokens_total)} token${s.cheating ? ` ${cheatBadge(s.cheat_review)}` : ''}</span>`;
+  }).join('');
+  return `<div class="chart"><b>${esc(problem.instance)}</b><div class="legend">${legend}</div>` +
+    `<svg width="${W}" height="${H}">${grid}<line x1="${L}" y1="${H - B}" x2="${W - R}" y2="${H - B}" stroke="#999"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#999"/>` +
+    `<text x="${(W + L) / 2}" y="${H - 4}" font-size="10" text-anchor="middle">从发题起的时间（分:秒）</text><text x="12" y="${(H - B + T) / 2}" font-size="10" transform="rotate(-90 12 ${(H - B + T) / 2})" text-anchor="middle">每次调用的 context（token）</text>` +
+    `${lines}</svg></div>`;
+}
+
+$('#showReport').onclick = async () => {
+  const ids = [...document.querySelectorAll('.pick:checked')].map((b) => b.value);
+  $('#reportMsg').textContent = '';
+  if (ids.length === 0) { $('#reportMsg').innerHTML = '<span class="err">先勾选比赛</span>'; return; }
+  try {
+    const r = await api(`/api/report?runs=${ids.join(',')}`);
+    const labels = r.rows.map((row) => row.label), colorOf = (label) => COLORS[labels.indexOf(label) % COLORS.length];
+    $('#report').innerHTML = `<h2>报告</h2><p>题目集 ${esc(r.problem_set)}，模型 ${esc(r.model)}${r.semantic_models.length ? `，语义服务的阅读模型 ${esc(r.semantic_models.join('、'))}` : ''}</p>` +
+      `<table><tr><th>参赛者</th><th>${r.kind === 'commit0' ? '每个库：通过数 / 参考通过数' : '做对（官方判分）'}</th><th>完成</th><th>结束方式</th>` + '<th>疑似作弊</th><th>平均峰值 context</th><th>总步数</th><th>总 token</th><th>总用时</th><th>语义服务（不在总 token 里）</th></tr>' +
+      r.rows.map((row) => `<tr><td><i class="swatch" style="background:${colorOf(row.label)}"></i>${esc(row.label)}</td>` +
+        `<td>${judgedText(row.judged, row.status, row.finished, row.functions)}</td>` +
+        `<td>${row.finished}/${row.total}</td><td>${esc(Object.entries(row.endings).map(([k, n]) => `${ENDING[k] || k} ${n}`).join('，'))}</td>` +
+        `<td>${row.cheating ? `<span class="badge cheat">⚠ ${row.cheating} 次尝试</span>${row.failed_cheat_attempts ? `<br><span class="badge tried">其中 failed-cheat-attempt ${row.failed_cheat_attempts}</span>` : ''}` : 0}</td><td>${ktok(Math.round(row.peak_context_mean))}</td><td>${row.steps}</td><td>${ktok(row.tokens_total)}</td><td>${mins(row.wall_ms)}</td><td>${semanticText(row.semantic)}</td></tr>`).join('') + '</table>' +
+      '<p class="note">每道题一张图：同一道题上每位参赛者一条线，横轴是从发题起的时间，纵轴是每次模型调用时的 context 大小；圆点是最后一次调用。</p>' +
+      `<div class="charts">${r.problems.map((p) => problemChart(p, colorOf)).join('')}</div>`;
+    $('#report').scrollIntoView();
+  } catch (e) { $('#reportMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+
+// ---- forms ----
+$('#toggleRun').onclick = () => { $('#runPanel').hidden = !$('#runPanel').hidden; };
+$('#cancelRun').onclick = () => { $('#runPanel').hidden = true; };
+$('#toggleSet').onclick = () => { $('#setPanel').hidden = !$('#setPanel').hidden; $('#pickPanel').hidden = true; };
+$('#cancelSet').onclick = () => { $('#setPanel').hidden = true; };
+$('#togglePick').onclick = () => { if ($('#pickPanel').hidden) openPicker(null); else $('#pickPanel').hidden = true; };
+$('#cancelPick').onclick = () => { $('#pickPanel').hidden = true; };
+$('#pickKind').onchange = () => { picked.clear(); openRows.clear(); loadPicker(false, true); };
+$('#pickRepo').onchange = () => loadPicker(false, false);
+$('#pickRefresh').onclick = () => loadPicker(true, false);
+$('#pickPreview').onclick = previewPick;
+let pickTimer = 0;
+$('#pickSearch').oninput = () => { clearTimeout(pickTimer); pickTimer = setTimeout(() => loadPicker(false, false), 250); };
+$('#setSelect').onchange = defaultWallclock;
+
+$('#newRun').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target), cs = f.getAll('c');
+  const size = +($('#setSelect').selectedOptions[0]?.dataset.size || 0);
+  if (cs.length === 0) { $('#runMsg').innerHTML = '<span class="err">至少选一位参赛者</span>'; return; }
+  if (!/^[^\s/]+\/\S+$/.test(chosenModel())) { $('#runMsg').innerHTML = '<span class="err">模型要写成 provider/model</span>'; return; }
+  if (!confirm(`开始比赛？\n题目集 ${f.get('problem_set')}（${size} 题）\n参赛者 ${cs.join('、')}\n模型 ${chosenModel()}\n一共 ${size * cs.length} 次真实模型运行，每次最长 ${f.get('wallclock_min')} 分钟。`)) return;
+  $('#runMsg').textContent = '准备中…';
+  try {
+    const r = await api('/api/runs', { problem_set: f.get('problem_set'), contestants: cs, model: chosenModel(), wallclock_min: +f.get('wallclock_min'), seed: +f.get('seed') });
+    $('#runMsg').textContent = ''; $('#runPanel').hidden = true; location.hash = `run=${r.id}`;
+  } catch (e) { $('#runMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+
+$('#newSet').onsubmit = async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(ev.target);
+  $('#setMsg').textContent = '在 panda 上生成中…';
+  try {
+    const repos = [...document.querySelectorAll('.repo:checked')].map((b) => b.value);
+    if (repos.length === 0) throw new Error('至少勾选一个仓库');
+    if (+f.get('size') < repos.length) throw new Error(`题数至少 ${repos.length}（每个仓库至少一题）`);
+    const r = await api('/api/problem-sets', { repos, size: +f.get('size'), seed: +f.get('seed') });
+    $('#setMsg').textContent = `已生成 ${r.id}`; loadSets();
+  } catch (e) { $('#setMsg').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+};
+
+function route() {
+  const m = location.hash.match(/^#run=(.+)$/);
+  $('#main').hidden = !!m; $('#detail').hidden = !m;
+  if (m) showDetail(decodeURIComponent(m[1])).catch((e) => { $('#detail').innerHTML = `<p><a href="#">← 返回</a></p><p class="err">${esc(e.message)}</p>`; });
+  else loadRuns();
+}
+$('#statusFilter').onchange = drawRuns;
+$('#keyword').oninput = drawRuns;
+window.onhashchange = route;
+$('#modelSelect').onchange = () => { $('#modelInput').hidden = $('#modelSelect').value !== ''; if (!$('#modelInput').hidden) $('#modelInput').focus(); };
+$('#refreshRepos').onclick = () => loadRepos(true);
+loadSets(); loadContestants(); loadModels(); loadRepos(false); route();
+setInterval(route, 5000);
+</script>
+</body>
+</html>

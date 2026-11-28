@@ -1,0 +1,1 @@
+{"v": 1, "name": "dsh-ptc-persistent", "profile_patch": "dsh-ptc-persistent.patch.yml", "setup": "none", "goal_after_prompt": true}

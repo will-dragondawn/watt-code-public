@@ -1,0 +1,29 @@
+# Dollars per million tokens, by the model name of the config file.
+#
+# deepseek-flash: https://api-docs.deepseek.com/quick_start/pricing/ read on
+# 2026-11-19. The page lists a peak and an off-peak rate (off-peak is half; peak
+# is 01:00-04:00 and 06:00-10:00 UTC on weekdays). The peak rate is used for
+# every run, whatever the hour, so that two runs are priced alike.
+
+[models."deepseek-flash"]
+input = 0.3
+cache_read = 0.006
+output = 1.2
+
+# Through OpenRouter: https://openrouter.ai/api/v1/models read on 2026-11-19
+# (pricing.prompt, pricing.input_cache_read, pricing.completion).
+
+[models."openai/gpt-5-nano"]
+input = 0.05
+cache_read = 0.005
+output = 0.4
+
+[models."google/gemini-2.5-flash-lite"]
+input = 0.1
+cache_read = 0.01
+output = 0.4
+
+[models."anthropic/claude-haiku-5.5"]
+input = 0.1
+cache_read = 0.01
+output = 0.5

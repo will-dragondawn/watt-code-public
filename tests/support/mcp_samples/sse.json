@@ -1,0 +1,211 @@
+[
+ {
+  "request": {
+   "headers": {
+    "accept-encoding": "gzip, deflate, zstd",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list",
+    "content-type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list",
+    "params": {
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+     }
+    }
+   }
+  },
+  "response": {
+   "status": 200,
+   "content-type": "text/event-stream",
+   "body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"progressToken\":\"mock\",\"progress\":0.5}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"cacheScope\":\"private\",\"nextCursor\":\"2\",\"resultType\":\"complete\",\"tools\":[{\"description\":\"Answer a question about the code.\\nReads the files in scope first.\",\"inputSchema\":{\"type\":\"object\",\"$defs\":{\"Scope\":{\"properties\":{\"paths\":{\"description\":\"Files or directories to read.\",\"items\":{\"type\":\"string\"},\"title\":\"Paths\",\"type\":\"array\"},\"depth\":{\"anyOf\":[{\"type\":\"integer\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"How many levels to follow.\",\"title\":\"Depth\"}},\"required\":[\"paths\"],\"title\":\"Scope\",\"type\":\"object\"}},\"properties\":{\"question\":{\"description\":\"What to find out.\",\"title\":\"Question\",\"type\":\"string\"},\"scope\":{\"anyOf\":[{\"$ref\":\"#/$defs/Scope\"},{\"type\":\"null\"}],\"default\":null,\"description\":\"Where to look.\"}},\"required\":[\"question\"],\"title\":\"AskArguments\"},\"name\":\"ask\",\"outputSchema\":{\"$defs\":{\"Citation\":{\"properties\":{\"path\":{\"title\":\"Path\",\"type\":\"string\"},\"line\":{\"minimum\":1,\"title\":\"Line\",\"type\":\"integer\"}},\"required\":[\"path\",\"line\"],\"title\":\"Citation\",\"type\":\"object\"}},\"properties\":{\"text\":{\"description\":\"The answer.\",\"title\":\"Text\",\"type\":\"string\"},\"citations\":{\"items\":{\"$ref\":\"#/$defs/Citation\"},\"title\":\"Citations\",\"type\":\"array\"}},\"required\":[\"text\",\"citations\"],\"title\":\"Answer\",\"type\":\"object\"}},{\"description\":\"Summarize one file.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"path\":{\"description\":\"The file to summarize.\",\"title\":\"Path\",\"type\":\"string\"},\"style\":{\"default\":\"short\",\"enum\":[\"short\",\"long\"],\"title\":\"Style\",\"type\":\"string\"}},\"required\":[\"path\"],\"title\":\"SummarizeArguments\"},\"name\":\"summarize\",\"outputSchema\":{\"$defs\":{\"Citation\":{\"properties\":{\"path\":{\"title\":\"Path\",\"type\":\"string\"},\"line\":{\"minimum\":1,\"title\":\"Line\",\"type\":\"integer\"}},\"required\":[\"path\",\"line\"],\"title\":\"Citation\",\"type\":\"object\"}},\"properties\":{\"text\":{\"description\":\"The answer.\",\"title\":\"Text\",\"type\":\"string\"},\"citations\":{\"items\":{\"$ref\":\"#/$defs/Citation\"},\"title\":\"Citations\",\"type\":\"array\"}},\"required\":[\"text\",\"citations\"],\"title\":\"Answer\",\"type\":\"object\"}}],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"mock-service\",\"title\":\"Mock Service\",\"version\":\"0.3.1\",\"description\":\"A mock service for tests.\\nIt answers questions about code.\"}}}}\r\n\r\n"
+  }
+ },
+ {
+  "request": {
+   "headers": {
+    "accept-encoding": "gzip, deflate, zstd",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list",
+    "content-type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list",
+    "params": {
+     "cursor": "2",
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+     }
+    }
+   }
+  },
+  "response": {
+   "status": 200,
+   "content-type": "text/event-stream",
+   "body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"progressToken\":\"mock\",\"progress\":0.5}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"cacheScope\":\"private\",\"nextCursor\":\"4\",\"resultType\":\"complete\",\"tools\":[{\"description\":\"Echo the text back.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"text\":{\"title\":\"Text\",\"type\":\"string\"}},\"required\":[\"text\"],\"title\":\"RawArguments\"},\"name\":\"raw\"},{\"description\":\"Always fails.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"reason\":{\"title\":\"Reason\",\"type\":\"string\"}},\"required\":[\"reason\"],\"title\":\"FailArguments\"},\"name\":\"fail\"}],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"mock-service\",\"title\":\"Mock Service\",\"version\":\"0.3.1\",\"description\":\"A mock service for tests.\\nIt answers questions about code.\"}}}}\r\n\r\n"
+  }
+ },
+ {
+  "request": {
+   "headers": {
+    "accept-encoding": "gzip, deflate, zstd",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/list",
+    "content-type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/list",
+    "params": {
+     "cursor": "4",
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+     }
+    }
+   }
+  },
+  "response": {
+   "status": 200,
+   "content-type": "text/event-stream",
+   "body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"progressToken\":\"mock\",\"progress\":0.5}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"cacheScope\":\"private\",\"resultType\":\"complete\",\"tools\":[{\"description\":\"Asks the client for more input.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"text\":{\"title\":\"Text\",\"type\":\"string\"}},\"required\":[\"text\"],\"title\":\"RawArguments\"},\"name\":\"needs_input\"}],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"mock-service\",\"title\":\"Mock Service\",\"version\":\"0.3.1\",\"description\":\"A mock service for tests.\\nIt answers questions about code.\"}}}}\r\n\r\n"
+  }
+ },
+ {
+  "request": {
+   "headers": {
+    "accept-encoding": "gzip, deflate, zstd",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "ask",
+    "content-type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "ask",
+     "arguments": {
+      "question": "q"
+     },
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+     }
+    }
+   }
+  },
+  "response": {
+   "status": 200,
+   "content-type": "text/event-stream",
+   "body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"progressToken\":\"mock\",\"progress\":0.5}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"text\":\"answer to q\",\"type\":\"text\"}],\"isError\":false,\"resultType\":\"complete\",\"structuredContent\":{\"text\":\"answer to q\",\"citations\":[{\"path\":\"src/app.py\",\"line\":12}]},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"mock-service\",\"title\":\"Mock Service\",\"version\":\"0.3.1\",\"description\":\"A mock service for tests.\\nIt answers questions about code.\"}}}}\r\n\r\n"
+  }
+ },
+ {
+  "request": {
+   "headers": {
+    "accept-encoding": "gzip, deflate, zstd",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "fail",
+    "content-type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "fail",
+     "arguments": {
+      "reason": "x"
+     },
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+     }
+    }
+   }
+  },
+  "response": {
+   "status": 200,
+   "content-type": "text/event-stream",
+   "body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"progressToken\":\"mock\",\"progress\":0.5}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"text\":\"failed on purpose: x\",\"type\":\"text\"}],\"isError\":true,\"resultType\":\"complete\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"mock-service\",\"title\":\"Mock Service\",\"version\":\"0.3.1\",\"description\":\"A mock service for tests.\\nIt answers questions about code.\"}}}}\r\n\r\n"
+  }
+ },
+ {
+  "request": {
+   "headers": {
+    "accept-encoding": "gzip, deflate, zstd",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "needs_input",
+    "content-type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "needs_input",
+     "arguments": {
+      "text": "t"
+     },
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+     }
+    }
+   }
+  },
+  "response": {
+   "status": 200,
+   "content-type": "text/event-stream",
+   "body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"progressToken\":\"mock\",\"progress\":0.5}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"requestState\":\"mock\",\"resultType\":\"input_required\",\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"mock-service\",\"title\":\"Mock Service\",\"version\":\"0.3.1\",\"description\":\"A mock service for tests.\\nIt answers questions about code.\"}}}}\r\n\r\n"
+  }
+ },
+ {
+  "request": {
+   "headers": {
+    "accept-encoding": "gzip, deflate, zstd",
+    "accept": "application/json, text/event-stream",
+    "mcp-protocol-version": "2026-07-28",
+    "mcp-method": "tools/call",
+    "mcp-name": "nope",
+    "content-type": "application/json"
+   },
+   "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+     "name": "nope",
+     "arguments": {},
+     "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
+     }
+    }
+   }
+  },
+  "response": {
+   "status": 200,
+   "content-type": "text/event-stream",
+   "body": "event: message\r\ndata: {\"jsonrpc\":\"2.0\",\"method\":\"notifications/progress\",\"params\":{\"progressToken\":\"mock\",\"progress\":0.5}}\r\n\r\nevent: message\r\ndata: {\"jsonrpc\":\"2.0\",\"id\":1,\"error\":{\"code\":-32603,\"message\":\"Internal server error\"}}\r\n\r\n"
+  }
+ }
+]

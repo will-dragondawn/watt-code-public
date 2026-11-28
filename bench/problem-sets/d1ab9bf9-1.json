@@ -1,0 +1,34 @@
+{
+ "v": 2,
+ "name": "验证：jinja 单库",
+ "parent": null,
+ "source": {
+  "kind": "commit0",
+  "dataset": "wentingzhao/commit0_combined",
+  "dataset_revision": "944c325cf7899ee75dcf3ec3c42a631a253c7737"
+ },
+ "instances": [
+  {
+   "id": "commit-0/jinja",
+   "repo": "commit-0/jinja",
+   "original_repo": "pallets/jinja",
+   "package": "jinja2",
+   "base_commit": "264454b5141372a2511aafe9d4c5b3d07f913f0b",
+   "src_dir": "src/jinja2/",
+   "test_dir": "tests/",
+   "spec_dir": "docs/",
+   "env": {
+    "python": "3.10",
+    "pip": [
+     "-r",
+     "requirements/dev.txt",
+     "-r",
+     "requirements/tests.txt"
+    ],
+    "install": "pip install -e ."
+   }
+  }
+ ],
+ "id": "d1ab9bf9-1",
+ "sha256": "d1ab9bf93bfea1de9e421425b4e48ac1a07951286ce2a39ee55d6fa5530c76b8"
+}

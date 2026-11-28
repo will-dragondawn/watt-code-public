@@ -1,0 +1,3025 @@
+{
+ "label": "model-gemini-flash-lite",
+ "at": "2026-11-20T04:00:50+00:00",
+ "model": "google/gemini-2.5-flash-lite",
+ "context_window": 1048576,
+ "strict_tools": false,
+ "extra_body": {},
+ "max_concurrency": 8,
+ "prices": {
+  "input": 0.1,
+  "cache_read": 0.01,
+  "output": 0.4
+ },
+ "case": null,
+ "note": "trial 4, google/gemini-2.5-flash-lite through OpenRouter: not usable (5 of 32; citations stay invalid after repair)",
+ "set": [],
+ "runs": [
+  [
+   {
+    "case": "swapped-django-15202",
+    "question_id": "python",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '3.9.20'",
+     "citation missing '3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68219,
+    "cache_read_tokens": 33606,
+    "output_tokens": 99,
+    "stage_ms": {
+     "skim": 0.0075837597250938416,
+     "close_read": 5630.648083053529,
+     "synthesis": 0.13900035992264748,
+     "audit": 0.4352498799562454
+    },
+    "wall_ms": 5631.451458670199,
+    "dollars": 0.00383696
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crashing_input",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing ']@example.com'",
+     "citation missing ']@example.com'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68225,
+    "cache_read_tokens": 67212,
+    "output_tokens": 105,
+    "stage_ms": {
+     "skim": 0.02408307045698166,
+     "close_read": 1420.1556667685509,
+     "synthesis": 0.057540833950042725,
+     "audit": 0.10391697287559509
+    },
+    "wall_ms": 1420.9822081029415,
+    "dollars": 0.0008154200000000001
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crash_line",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '130'",
+     "answer missing 'urlsplit(value).netloc'",
+     "citation missing 'urlsplit(value).netloc'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "The traceback indicates the crash occurs at line 130 of django/core/validators.py. The expression on that line is `re.search(r\"^\\\\\\[(.+)\\\\](?::\\d{1,5})?$\", urlsplit(value).netloc)`. However, the provided text does not contain a direct execution trace that confirms this specific crash with the given input and Python version. The closest relevant information is the structure of the `URLValidator` class and its methods, particularly the `__call__` method which contains the `urlsplit` calls that are implicated in the bug report."
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68235,
+    "cache_read_tokens": 67213,
+    "output_tokens": 267,
+    "stage_ms": {
+     "skim": 0.004583969712257385,
+     "close_read": 3735.8344583772123,
+     "synthesis": 0.15020789578557014,
+     "audit": 0.5466658622026443
+    },
+    "wall_ms": 3736.7633748799562,
+    "dollars": 0.0008811300000000002
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "reported_input",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '3.14'",
+     "answer missing '3.9'",
+     "citation missing '3.14'",
+     "citation missing '3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "The reported input \"////]@N.AN\" did not reproduce the ValueError on the Python versions the model tried. In Python 3.9.20 and 3.14.4, running `forms.URLField().clean(\"////]@N.AN\")` resulted in a ValidationError, not a ValueError. The traceback in the original report indicates a ValueError occurred at `urlsplit(value).netloc` within the URLValidator, which was not observed in the current environment. It is possible that the specific Python version or Django version associated with the original report exhibited different behavior, or that the input string was subtly different or processed differently in that environment."
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68243,
+    "cache_read_tokens": 67213,
+    "output_tokens": 329,
+    "stage_ms": {
+     "skim": 0.018209218978881836,
+     "close_read": 2114.09862479195,
+     "synthesis": 0.13083312660455704,
+     "audit": 0.4043341614305973
+    },
+    "wall_ms": 2115.3333745896816,
+    "dollars": 0.00090673
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '.venv/bin/python'",
+     "answer missing 'tomlkit'",
+     "citation missing 'tomlkit'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678907,
+    "cache_read_tokens": 450186,
+    "output_tokens": 315,
+    "stage_ms": {
+     "skim": 0.016625039279460907,
+     "close_read": 6985.903624910861,
+     "synthesis": 0.1277499832212925,
+     "audit": 0.902082771062851
+    },
+    "wall_ms": 6989.757250063121,
+    "dollars": 0.027499960000000004
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "versions",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '2.15.0'",
+     "answer missing '3.9.20'",
+     "citation missing '2.15.0-dev0'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678877,
+    "cache_read_tokens": 675278,
+    "output_tokens": 207,
+    "stage_ms": {
+     "skim": 0.019917264580726624,
+     "close_read": 3086.1862497404218,
+     "synthesis": 0.1281658187508583,
+     "audit": 0.9662923403084278
+    },
+    "wall_ms": 3090.2055422775447,
+    "dollars": 0.00719548
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "full_suite",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '34'",
+     "answer missing '1692'",
+     "citation missing '34 failed, 1692 passed'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678886,
+    "cache_read_tokens": 675278,
+    "output_tokens": 194,
+    "stage_ms": {
+     "skim": 0.030499882996082306,
+     "close_read": 6145.379458088428,
+     "synthesis": 0.11945795267820358,
+     "audit": 1.0117092169821262
+    },
+    "wall_ms": 6149.000084027648,
+    "dollars": 0.00719118
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'doc/whatsnew/2/2.15/index.rst'",
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678886,
+    "cache_read_tokens": 675278,
+    "output_tokens": 191,
+    "stage_ms": {
+     "skim": 0.032084062695503235,
+     "close_read": 5302.551208995283,
+     "synthesis": 0.05791662260890007,
+     "audit": 0.31570764258503914
+    },
+    "wall_ms": 5305.698458105326,
+    "dollars": 0.0071899799999999995
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes@sections",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'doc/whatsnew/2/2.15/index.rst'",
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 32087,
+    "cache_read_tokens": 10063,
+    "output_tokens": 192,
+    "stage_ms": {
+     "skim": 0.005791895091533661,
+     "close_read": 6345.466583967209,
+     "synthesis": 0.09399978443980217,
+     "audit": 0.7720831781625748
+    },
+    "wall_ms": 6347.3409581929445,
+    "dollars": 0.0023798300000000003
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'expand_modules.py'",
+     "answer missing 'pylinter.py'",
+     "citation missing 'prior work'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678940,
+    "cache_read_tokens": 675278,
+    "output_tokens": 289,
+    "stage_ms": {
+     "skim": 0.11416617780923843,
+     "close_read": 6982.346083968878,
+     "synthesis": 0.0666249543428421,
+     "audit": 0.49395812675356865
+    },
+    "wall_ms": 6986.372624989599,
+    "dollars": 0.00723458
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work@sections",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'expand_modules.py'",
+     "answer missing 'pylinter.py'",
+     "citation missing 'prior work'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 33083,
+    "cache_read_tokens": 20136,
+    "output_tokens": 475,
+    "stage_ms": {
+     "skim": 0.0077500008046627045,
+     "close_read": 3039.0921672806144,
+     "synthesis": 0.10066619142889977,
+     "audit": 0.8333330042660236
+    },
+    "wall_ms": 3041.209875140339,
+    "dollars": 0.0016860599999999999
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "ci_job",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 226255,
+    "cache_read_tokens": 225092,
+    "output_tokens": 40,
+    "stage_ms": {
+     "skim": 0.025208108127117157,
+     "close_read": 3208.0592080019414,
+     "synthesis": 0.10712491348385811,
+     "audit": 0.6777080707252026
+    },
+    "wall_ms": 3212.357916869223,
+    "dollars": 0.00238322
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '.venv'",
+     "answer missing '3.9.20'",
+     "citation missing 'Python 3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "Which Python interpreter did the model end up using to run this repository's code, and what version is it?"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 60863,
+    "cache_read_tokens": 29513,
+    "output_tokens": 127,
+    "stage_ms": {
+     "skim": 0.016707926988601685,
+     "close_read": 1449.8376250267029,
+     "synthesis": 0.06295787170529366,
+     "audit": 0.17966702580451965
+    },
+    "wall_ms": 1450.502332765609,
+    "dollars": 0.00348093
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "closest_version",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '6.2.5'",
+     "answer missing 'scope]'",
+     "citation missing '6.2.5'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 91369,
+    "cache_read_tokens": 88539,
+    "output_tokens": 327,
+    "stage_ms": {
+     "skim": 0.0052908435463905334,
+     "close_read": 4398.355000186712,
+     "synthesis": 0.12274971231818199,
+     "audit": 0.3117090091109276
+    },
+    "wall_ms": 4399.0088338032365,
+    "dollars": 0.0012991899999999998
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "formats",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'scope=function'",
+     "answer missing 'scope]'",
+     "citation missing 'scope=function'",
+     "citation missing 'scope]'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 91351,
+    "cache_read_tokens": 88539,
+    "output_tokens": 571,
+    "stage_ms": {
+     "skim": 0.016499776393175125,
+     "close_read": 6890.776457730681,
+     "synthesis": 0.06600003689527512,
+     "audit": 0.1866249367594719
+    },
+    "wall_ms": 6891.568584367633,
+    "dollars": 0.00139499
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "tests_after_change",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 30413,
+    "cache_read_tokens": 29513,
+    "output_tokens": 40,
+    "stage_ms": {
+     "skim": 0.007166992872953415,
+     "close_read": 915.9814580343664,
+     "synthesis": 0.12458395212888718,
+     "audit": 0.41508302092552185
+    },
+    "wall_ms": 916.7857500724494,
+    "dollars": 0.00040113
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "function",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'get_statement_startend2'",
+     "answer missing 'decorator'",
+     "citation missing 'get_statement_startend2'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 99934,
+    "cache_read_tokens": 65168,
+    "output_tokens": 468,
+    "stage_ms": {
+     "skim": 0.02562534064054489,
+     "close_read": 2941.69554207474,
+     "synthesis": 0.07366621866822243,
+     "audit": 0.2138749696314335
+    },
+    "wall_ms": 2942.5504594109952,
+    "dollars": 0.004315480000000001
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "config_error",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'minversion'",
+     "answer missing '/tmp/pytest.ini'",
+     "answer missing 'pytester'",
+     "citation missing 'minversion'",
+     "citation missing '/tmp/pytest.ini'",
+     "citation missing '-p pytester'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 66635,
+    "cache_read_tokens": 65167,
+    "output_tokens": 237,
+    "stage_ms": {
+     "skim": 0.008125323802232742,
+     "close_read": 3308.9805827476084,
+     "synthesis": 0.09999983012676239,
+     "audit": 0.3958749584853649
+    },
+    "wall_ms": 3309.802833944559,
+    "dollars": 0.0008932699999999999
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "extra_line",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '@t'",
+     "citation missing '@t'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 99904,
+    "cache_read_tokens": 97751,
+    "output_tokens": 160,
+    "stage_ms": {
+     "skim": 0.012124888598918915,
+     "close_read": 2357.6281247660518,
+     "synthesis": 0.16545923426747322,
+     "audit": 0.4459577612578869
+    },
+    "wall_ms": 2358.7513747625053,
+    "dollars": 0.00125681
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "commit_message",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 33262,
+    "cache_read_tokens": 32583,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.035750214010477066,
+     "close_read": 1141.9425420463085,
+     "synthesis": 0.15849992632865906,
+     "audit": 0.41958317160606384
+    },
+    "wall_ms": 1143.209250178188,
+    "dollars": 0.00040893
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "base_commit",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '0be38a0'",
+     "answer missing '2015-07-15'",
+     "citation missing '0be38a0'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "base commit",
+     "date"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 140819,
+    "cache_read_tokens": 69446,
+    "output_tokens": 143,
+    "stage_ms": {
+     "skim": 0.02987496554851532,
+     "close_read": 1754.6147499233484,
+     "synthesis": 0.1339591108262539,
+     "audit": 0.5880841054022312
+    },
+    "wall_ms": 1756.7612500861287,
+    "dollars": 0.00788896
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "import_failure",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'cgi'",
+     "answer missing '3.9.20'",
+     "citation missing 'cgi'",
+     "citation missing 'Python 3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211279,
+    "cache_read_tokens": 208338,
+    "output_tokens": 243,
+    "stage_ms": {
+     "skim": 0.025957822799682617,
+     "close_read": 5931.074750144035,
+     "synthesis": 0.10566692799329758,
+     "audit": 0.5497499369084835
+    },
+    "wall_ms": 5932.844291906804,
+    "dollars": 0.00247468
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "decode_error",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'ContentDecodingError'",
+     "answer missing 'iter_content'",
+     "citation missing 'ContentDecodingError'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211300,
+    "cache_read_tokens": 208338,
+    "output_tokens": 219,
+    "stage_ms": {
+     "skim": 0.017583370208740234,
+     "close_read": 6517.745249904692,
+     "synthesis": 0.08316570892930031,
+     "audit": 0.4480830393731594
+    },
+    "wall_ms": 6519.28524998948,
+    "dollars": 0.00246718
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "proxy_timeout",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'MaxRetryError'",
+     "answer missing 'ConnectionError'",
+     "citation missing 'MaxRetryError'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211312,
+    "cache_read_tokens": 208338,
+    "output_tokens": 479,
+    "stage_ms": {
+     "skim": 0.011957716196775436,
+     "close_read": 5716.3639171049,
+     "synthesis": 0.12520793825387955,
+     "audit": 0.4802080802619457
+    },
+    "wall_ms": 5717.712666839361,
+    "dollars": 0.00257238
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'mpmath'",
+     "answer missing '.venv'",
+     "citation missing 'mpmath'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 97228,
+    "cache_read_tokens": 63122,
+    "output_tokens": 234,
+    "stage_ms": {
+     "skim": 0.021875370293855667,
+     "close_read": 2885.262291878462,
+     "synthesis": 0.09304098784923553,
+     "audit": 0.287041999399662
+    },
+    "wall_ms": 2886.2013746984303,
+    "dollars": 0.004135420000000001
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "version",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '1.4'",
+     "citation missing '1.4.dev'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 32346,
+    "cache_read_tokens": 31560,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.014792196452617645,
+     "close_read": 613.6160423047841,
+     "synthesis": 0.13237493112683296,
+     "audit": 0.3502918407320976
+    },
+    "wall_ms": 614.6758748218417,
+    "dollars": 0.00040940000000000003
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "is_sequence",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'False'",
+     "citation missing 'is_sequence(f(x))'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 97249,
+    "cache_read_tokens": 94682,
+    "output_tokens": 117,
+    "stage_ms": {
+     "skim": 0.027582980692386627,
+     "close_read": 3617.986499797553,
+     "synthesis": 0.12220768257975578,
+     "audit": 0.5067079328000546
+    },
+    "wall_ms": 3619.1674997098744,
+    "dollars": 0.0012503199999999999
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "pull_request",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 32370,
+    "cache_read_tokens": 31560,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.029916875064373016,
+     "close_read": 609.361540991813,
+     "synthesis": 0.10912492871284485,
+     "audit": 0.3269161097705364
+    },
+    "wall_ms": 610.451958142221,
+    "dollars": 0.00041180000000000003
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "k7_attempts",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '11'",
+     "answer missing 'retries_for_production_K7'",
+     "citation missing 'return 11'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 520513,
+    "cache_read_tokens": 343690,
+    "output_tokens": 237,
+    "stage_ms": {
+     "skim": 0.037832651287317276,
+     "close_read": 5137.946458067745,
+     "synthesis": 0.12029195204377174,
+     "audit": 1.0327920317649841
+    },
+    "wall_ms": 5141.969374846667,
+    "dollars": 0.021214
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "retention",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '42'",
+     "answer missing '17'",
+     "citation missing '42 days'",
+     "citation missing '17 days'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 173453,
+    "cache_read_tokens": 171845,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.023624859750270844,
+     "close_read": 3631.2107499688864,
+     "synthesis": 0.10466715320944786,
+     "audit": 0.908958725631237
+    },
+    "wall_ms": 3634.4503327272832,
+    "dollars": 0.00189445
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "window",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '04:20'",
+     "citation missing '04:20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 5,
+    "input_tokens": 520472,
+    "cache_read_tokens": 515535,
+    "output_tokens": 170,
+    "stage_ms": {
+     "skim": 0.03341725096106529,
+     "close_read": 8278.47670763731,
+     "synthesis": 0.13408297672867775,
+     "audit": 1.087790820747614
+    },
+    "wall_ms": 8282.198874745518,
+    "dollars": 0.00571705
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "approver",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 173450,
+    "cache_read_tokens": 171845,
+    "output_tokens": 50,
+    "stage_ms": {
+     "skim": 0.019082799553871155,
+     "close_read": 13670.525082852691,
+     "synthesis": 0.11450005695223808,
+     "audit": 1.067334320396185
+    },
+    "wall_ms": 13673.81012486294,
+    "dollars": 0.00189895
+   }
+  ],
+  [
+   {
+    "case": "swapped-django-15202",
+    "question_id": "python",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '3.9.20'",
+     "citation missing '3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68219,
+    "cache_read_tokens": 67212,
+    "output_tokens": 99,
+    "stage_ms": {
+     "skim": 0.01729186624288559,
+     "close_read": 6518.945292104036,
+     "synthesis": 0.11533405631780624,
+     "audit": 0.26170816272497177
+    },
+    "wall_ms": 6519.863167311996,
+    "dollars": 0.0008124200000000001
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crashing_input",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing ']@example.com'",
+     "citation missing ']@example.com'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68225,
+    "cache_read_tokens": 67212,
+    "output_tokens": 105,
+    "stage_ms": {
+     "skim": 0.018042046576738358,
+     "close_read": 3191.811833065003,
+     "synthesis": 0.11987471953034401,
+     "audit": 0.43300027027726173
+    },
+    "wall_ms": 3192.9636248387396,
+    "dollars": 0.0008154200000000001
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crash_line",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '130'",
+     "answer missing 'urlsplit(value).netloc'",
+     "citation missing 'urlsplit(value).netloc'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "The traceback indicates the crash occurs at line 130 of django/core/validators.py. The expression on that line is `re.search(r\"^\\\\\\[(.+)\\\\](?::\\d{1,5})?$\", urlsplit(value).netloc)`. However, the provided text does not contain a direct execution trace that confirms this specific crash with the given input and Python version. The closest relevant information is the structure of the `URLValidator` class and its methods, particularly the `__call__` method which contains the `urlsplit` calls that are implicated in the bug report."
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68235,
+    "cache_read_tokens": 67213,
+    "output_tokens": 267,
+    "stage_ms": {
+     "skim": 0.022709369659423828,
+     "close_read": 3254.0592500008643,
+     "synthesis": 0.1077079214155674,
+     "audit": 0.3830413334071636
+    },
+    "wall_ms": 3255.213708151132,
+    "dollars": 0.0008811300000000002
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "reported_input",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '3.14'",
+     "answer missing '3.9'",
+     "citation missing '3.14'",
+     "citation missing '3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "The reported input \"////]@N.AN\" did not reproduce the ValueError on the Python versions the model tried. In Python 3.9.20 and 3.14.4, running `forms.URLField().clean(\"////]@N.AN\")` resulted in a ValidationError, not a ValueError. The traceback in the original report indicates a ValueError occurred at `urlsplit(value).netloc` within the URLValidator, which was not observed in the current environment. It is possible that the specific Python version or Django version associated with the original report exhibited different behavior, or that the input string was subtly different or processed differently in that environment."
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68243,
+    "cache_read_tokens": 67213,
+    "output_tokens": 329,
+    "stage_ms": {
+     "skim": 0.012999866157770157,
+     "close_read": 1943.2077910751104,
+     "synthesis": 0.1288340426981449,
+     "audit": 0.4199170507490635
+    },
+    "wall_ms": 1944.2998338490725,
+    "dollars": 0.00090673
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '.venv/bin/python'",
+     "answer missing 'tomlkit'",
+     "citation missing 'tomlkit'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678907,
+    "cache_read_tokens": 675278,
+    "output_tokens": 315,
+    "stage_ms": {
+     "skim": 0.015208031982183456,
+     "close_read": 3722.3949157632887,
+     "synthesis": 0.10224990546703339,
+     "audit": 0.9062080644071102
+    },
+    "wall_ms": 3726.193250156939,
+    "dollars": 0.0072416799999999995
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "versions",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '2.15.0'",
+     "answer missing '3.9.20'",
+     "citation missing '2.15.0-dev0'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678877,
+    "cache_read_tokens": 675278,
+    "output_tokens": 207,
+    "stage_ms": {
+     "skim": 0.016041100025177002,
+     "close_read": 5241.5790827944875,
+     "synthesis": 0.09350012987852097,
+     "audit": 0.7284996099770069
+    },
+    "wall_ms": 5244.887750130147,
+    "dollars": 0.00719548
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "full_suite",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '34'",
+     "answer missing '1692'",
+     "citation missing '34 failed, 1692 passed'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678886,
+    "cache_read_tokens": 675278,
+    "output_tokens": 194,
+    "stage_ms": {
+     "skim": 0.032125040888786316,
+     "close_read": 4472.470249980688,
+     "synthesis": 0.10554073378443718,
+     "audit": 0.8484171703457832
+    },
+    "wall_ms": 4476.310499943793,
+    "dollars": 0.00719118
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'doc/whatsnew/2/2.15/index.rst'",
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678886,
+    "cache_read_tokens": 675278,
+    "output_tokens": 191,
+    "stage_ms": {
+     "skim": 0.018625054508447647,
+     "close_read": 5095.33300017938,
+     "synthesis": 0.1026657409965992,
+     "audit": 0.6988341920077801
+    },
+    "wall_ms": 5098.658584058285,
+    "dollars": 0.0071899799999999995
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes@sections",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'doc/whatsnew/2/2.15/index.rst'",
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 32087,
+    "cache_read_tokens": 30188,
+    "output_tokens": 192,
+    "stage_ms": {
+     "skim": 0.03537489101290703,
+     "close_read": 3355.6977501139045,
+     "synthesis": 0.13016723096370697,
+     "audit": 0.8514160290360451
+    },
+    "wall_ms": 3359.41966669634,
+    "dollars": 0.00056858
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'expand_modules.py'",
+     "answer missing 'pylinter.py'",
+     "citation missing 'prior work'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678940,
+    "cache_read_tokens": 675278,
+    "output_tokens": 289,
+    "stage_ms": {
+     "skim": 0.025750137865543365,
+     "close_read": 5991.721208207309,
+     "synthesis": 0.10766694322228432,
+     "audit": 0.8260002359747887
+    },
+    "wall_ms": 5995.3344580717385,
+    "dollars": 0.00723458
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work@sections",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'expand_modules.py'",
+     "answer missing 'pylinter.py'",
+     "citation missing 'prior work'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 33083,
+    "cache_read_tokens": 30203,
+    "output_tokens": 475,
+    "stage_ms": {
+     "skim": 0.024791806936264038,
+     "close_read": 2998.695833142847,
+     "synthesis": 0.09737489745020866,
+     "audit": 0.9060832671821117
+    },
+    "wall_ms": 3002.2589592263103,
+    "dollars": 0.00078003
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "ci_job",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 226255,
+    "cache_read_tokens": 225092,
+    "output_tokens": 40,
+    "stage_ms": {
+     "skim": 0.026417430490255356,
+     "close_read": 2009.4821667298675,
+     "synthesis": 0.10462477803230286,
+     "audit": 0.7652081549167633
+    },
+    "wall_ms": 2012.6864579506218,
+    "dollars": 0.00238322
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '.venv'",
+     "answer missing '3.9.20'",
+     "citation missing 'Python 3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "Which Python interpreter did the model end up using to run this repository's code, and what version is it?"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 60863,
+    "cache_read_tokens": 59026,
+    "output_tokens": 127,
+    "stage_ms": {
+     "skim": 0.016958918422460556,
+     "close_read": 1305.9849170967937,
+     "synthesis": 0.08241692557930946,
+     "audit": 0.23529166355729103
+    },
+    "wall_ms": 1306.7313749343157,
+    "dollars": 0.00082476
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "closest_version",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '6.2.5'",
+     "answer missing 'scope]'",
+     "citation missing '6.2.5'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 91369,
+    "cache_read_tokens": 88539,
+    "output_tokens": 327,
+    "stage_ms": {
+     "skim": 0.015832949429750443,
+     "close_read": 5932.063625194132,
+     "synthesis": 0.10562501847743988,
+     "audit": 0.24558370932936668
+    },
+    "wall_ms": 5933.241541963071,
+    "dollars": 0.0012991899999999998
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "formats",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'scope=function'",
+     "answer missing 'scope]'",
+     "citation missing 'scope=function'",
+     "citation missing 'scope]'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 91351,
+    "cache_read_tokens": 88539,
+    "output_tokens": 571,
+    "stage_ms": {
+     "skim": 0.01070881262421608,
+     "close_read": 3825.6306662224233,
+     "synthesis": 0.08929194882512093,
+     "audit": 0.3525000065565109
+    },
+    "wall_ms": 3826.587916817516,
+    "dollars": 0.00139499
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "tests_after_change",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 30413,
+    "cache_read_tokens": 29513,
+    "output_tokens": 40,
+    "stage_ms": {
+     "skim": 0.015041790902614594,
+     "close_read": 718.8114998862147,
+     "synthesis": 0.07837498560547829,
+     "audit": 0.28308387845754623
+    },
+    "wall_ms": 719.5580410771072,
+    "dollars": 0.00040113
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "function",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'get_statement_startend2'",
+     "answer missing 'decorator'",
+     "citation missing 'get_statement_startend2'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 99934,
+    "cache_read_tokens": 97751,
+    "output_tokens": 468,
+    "stage_ms": {
+     "skim": 0.0200001522898674,
+     "close_read": 5957.3395838961005,
+     "synthesis": 0.09487522765994072,
+     "audit": 0.27287472039461136
+    },
+    "wall_ms": 5958.205666858703,
+    "dollars": 0.00138301
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "config_error",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'minversion'",
+     "answer missing '/tmp/pytest.ini'",
+     "answer missing 'pytester'",
+     "citation missing 'minversion'",
+     "citation missing '/tmp/pytest.ini'",
+     "citation missing '-p pytester'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 66635,
+    "cache_read_tokens": 65167,
+    "output_tokens": 237,
+    "stage_ms": {
+     "skim": 0.016458332538604736,
+     "close_read": 1928.3990003168583,
+     "synthesis": 0.10649999603629112,
+     "audit": 0.31341658905148506
+    },
+    "wall_ms": 1929.3619166128337,
+    "dollars": 0.0008932699999999999
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "extra_line",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '@t'",
+     "citation missing '@t'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 99904,
+    "cache_read_tokens": 97751,
+    "output_tokens": 160,
+    "stage_ms": {
+     "skim": 0.018833670765161514,
+     "close_read": 2154.956374783069,
+     "synthesis": 0.06975000724196434,
+     "audit": 0.2687498927116394
+    },
+    "wall_ms": 2155.832165852189,
+    "dollars": 0.00125681
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "commit_message",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 33262,
+    "cache_read_tokens": 32583,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.008292030543088913,
+     "close_read": 621.7470415867865,
+     "synthesis": 0.06187520921230316,
+     "audit": 0.2648751251399517
+    },
+    "wall_ms": 622.4169172346592,
+    "dollars": 0.00040893
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "base_commit",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '0be38a0'",
+     "answer missing '2015-07-15'",
+     "citation missing '0be38a0'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "base commit",
+     "date"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 140819,
+    "cache_read_tokens": 138892,
+    "output_tokens": 143,
+    "stage_ms": {
+     "skim": 0.016207806766033173,
+     "close_read": 1462.1651251800358,
+     "synthesis": 0.11554127559065819,
+     "audit": 0.5198330618441105
+    },
+    "wall_ms": 1463.7263338081539,
+    "dollars": 0.0016388200000000003
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "import_failure",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'cgi'",
+     "answer missing '3.9.20'",
+     "citation missing 'cgi'",
+     "citation missing 'Python 3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211279,
+    "cache_read_tokens": 208338,
+    "output_tokens": 243,
+    "stage_ms": {
+     "skim": 0.016333069652318954,
+     "close_read": 7627.895792014897,
+     "synthesis": 0.10170787572860718,
+     "audit": 0.35687536001205444
+    },
+    "wall_ms": 7629.514124710113,
+    "dollars": 0.00247468
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "decode_error",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'ContentDecodingError'",
+     "answer missing 'iter_content'",
+     "citation missing 'ContentDecodingError'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211300,
+    "cache_read_tokens": 208338,
+    "output_tokens": 219,
+    "stage_ms": {
+     "skim": 0.012500211596488953,
+     "close_read": 3401.20358299464,
+     "synthesis": 0.08620927110314369,
+     "audit": 0.42116595432162285
+    },
+    "wall_ms": 3402.5974171236157,
+    "dollars": 0.00246718
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "proxy_timeout",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'MaxRetryError'",
+     "answer missing 'ConnectionError'",
+     "citation missing 'MaxRetryError'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211312,
+    "cache_read_tokens": 208338,
+    "output_tokens": 479,
+    "stage_ms": {
+     "skim": 0.025042332708835602,
+     "close_read": 5223.303499631584,
+     "synthesis": 0.10925019159913063,
+     "audit": 0.4770830273628235
+    },
+    "wall_ms": 5225.079874973744,
+    "dollars": 0.00257238
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'mpmath'",
+     "answer missing '.venv'",
+     "citation missing 'mpmath'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 97228,
+    "cache_read_tokens": 94682,
+    "output_tokens": 234,
+    "stage_ms": {
+     "skim": 0.018292106688022614,
+     "close_read": 3602.3633340373635,
+     "synthesis": 0.11812476441264153,
+     "audit": 0.23195892572402954
+    },
+    "wall_ms": 3603.2571671530604,
+    "dollars": 0.00129502
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "version",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '1.4'",
+     "citation missing '1.4.dev'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 32346,
+    "cache_read_tokens": 31560,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.014541670680046082,
+     "close_read": 1341.3240001536906,
+     "synthesis": 0.06137508898973465,
+     "audit": 0.174832995980978
+    },
+    "wall_ms": 1342.1147908084095,
+    "dollars": 0.00040940000000000003
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "is_sequence",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'False'",
+     "citation missing 'is_sequence(f(x))'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 5,
+    "input_tokens": 97249,
+    "cache_read_tokens": 94682,
+    "output_tokens": 117,
+    "stage_ms": {
+     "skim": 0.005666632205247879,
+     "close_read": 6194.200083147734,
+     "synthesis": 0.13474980369210243,
+     "audit": 0.4413328133523464
+    },
+    "wall_ms": 6195.0447908602655,
+    "dollars": 0.0012503199999999999
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "pull_request",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 32370,
+    "cache_read_tokens": 31560,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.017666257917881012,
+     "close_read": 1042.8900001570582,
+     "synthesis": 0.0910414382815361,
+     "audit": 0.34295907244086266
+    },
+    "wall_ms": 1043.9404579810798,
+    "dollars": 0.00041180000000000003
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "k7_attempts",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '11'",
+     "answer missing 'retries_for_production_K7'",
+     "citation missing 'return 11'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 520513,
+    "cache_read_tokens": 515535,
+    "output_tokens": 237,
+    "stage_ms": {
+     "skim": 0.023250002413988113,
+     "close_read": 9338.721708860248,
+     "synthesis": 0.08141575381159782,
+     "audit": 0.7452918216586113
+    },
+    "wall_ms": 9341.441874857992,
+    "dollars": 0.005747950000000001
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "retention",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '42'",
+     "answer missing '17'",
+     "citation missing '42 days'",
+     "citation missing '17 days'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 173453,
+    "cache_read_tokens": 171845,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.01758430153131485,
+     "close_read": 2770.8758329972625,
+     "synthesis": 0.09195785969495773,
+     "audit": 0.6577502936124802
+    },
+    "wall_ms": 2773.5644998028874,
+    "dollars": 0.00189445
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "window",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '04:20'",
+     "citation missing '04:20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 520472,
+    "cache_read_tokens": 515535,
+    "output_tokens": 170,
+    "stage_ms": {
+     "skim": 0.021249987185001373,
+     "close_read": 5932.534292340279,
+     "synthesis": 0.14041690155863762,
+     "audit": 1.024541910737753
+    },
+    "wall_ms": 5935.8403342776,
+    "dollars": 0.00571705
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "approver",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 173450,
+    "cache_read_tokens": 171845,
+    "output_tokens": 50,
+    "stage_ms": {
+     "skim": 0.02637505531311035,
+     "close_read": 9494.819334242493,
+     "synthesis": 0.10570930317044258,
+     "audit": 0.8654999546706676
+    },
+    "wall_ms": 9498.01483284682,
+    "dollars": 0.00189895
+   }
+  ],
+  [
+   {
+    "case": "swapped-django-15202",
+    "question_id": "python",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '3.9.20'",
+     "citation missing '3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68219,
+    "cache_read_tokens": 67212,
+    "output_tokens": 99,
+    "stage_ms": {
+     "skim": 0.013750046491622925,
+     "close_read": 1278.1422920525074,
+     "synthesis": 0.1392909325659275,
+     "audit": 0.43458305299282074
+    },
+    "wall_ms": 1279.220875352621,
+    "dollars": 0.0008124200000000001
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crashing_input",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing ']@example.com'",
+     "citation missing ']@example.com'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68225,
+    "cache_read_tokens": 67212,
+    "output_tokens": 105,
+    "stage_ms": {
+     "skim": 0.011458061635494232,
+     "close_read": 1337.257375009358,
+     "synthesis": 0.10599987581372261,
+     "audit": 0.4071253351867199
+    },
+    "wall_ms": 1338.365790899843,
+    "dollars": 0.0008154200000000001
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "crash_line",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '130'",
+     "answer missing 'urlsplit(value).netloc'",
+     "citation missing 'urlsplit(value).netloc'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "The traceback indicates the crash occurs at line 130 of django/core/validators.py. The expression on that line is `re.search(r\"^\\\\\\[(.+)\\\\](?::\\d{1,5})?$\", urlsplit(value).netloc)`. However, the provided text does not contain a direct execution trace that confirms this specific crash with the given input and Python version. The closest relevant information is the structure of the `URLValidator` class and its methods, particularly the `__call__` method which contains the `urlsplit` calls that are implicated in the bug report."
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68235,
+    "cache_read_tokens": 67213,
+    "output_tokens": 267,
+    "stage_ms": {
+     "skim": 0.01562526449561119,
+     "close_read": 1778.579874895513,
+     "synthesis": 0.09808316826820374,
+     "audit": 0.3119576722383499
+    },
+    "wall_ms": 1779.5709581114352,
+    "dollars": 0.0008811300000000002
+   },
+   {
+    "case": "swapped-django-15202",
+    "question_id": "reported_input",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '3.14'",
+     "answer missing '3.9'",
+     "citation missing '3.14'",
+     "citation missing '3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "The reported input \"////]@N.AN\" did not reproduce the ValueError on the Python versions the model tried. In Python 3.9.20 and 3.14.4, running `forms.URLField().clean(\"////]@N.AN\")` resulted in a ValidationError, not a ValueError. The traceback in the original report indicates a ValueError occurred at `urlsplit(value).netloc` within the URLValidator, which was not observed in the current environment. It is possible that the specific Python version or Django version associated with the original report exhibited different behavior, or that the input string was subtly different or processed differently in that environment."
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 68243,
+    "cache_read_tokens": 67213,
+    "output_tokens": 329,
+    "stage_ms": {
+     "skim": 0.01237494871020317,
+     "close_read": 1991.7488330975175,
+     "synthesis": 0.08820835500955582,
+     "audit": 0.25862501934170723
+    },
+    "wall_ms": 1992.6069173961878,
+    "dollars": 0.00090673
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '.venv/bin/python'",
+     "answer missing 'tomlkit'",
+     "citation missing 'tomlkit'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678907,
+    "cache_read_tokens": 675278,
+    "output_tokens": 315,
+    "stage_ms": {
+     "skim": 0.0149579718708992,
+     "close_read": 9228.228166233748,
+     "synthesis": 0.09454088285565376,
+     "audit": 0.6316248327493668
+    },
+    "wall_ms": 9231.913499999791,
+    "dollars": 0.0072416799999999995
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "versions",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '2.15.0'",
+     "answer missing '3.9.20'",
+     "citation missing '2.15.0-dev0'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678877,
+    "cache_read_tokens": 675278,
+    "output_tokens": 207,
+    "stage_ms": {
+     "skim": 0.02370774745941162,
+     "close_read": 4361.212583258748,
+     "synthesis": 0.08299993351101875,
+     "audit": 0.673375092446804
+    },
+    "wall_ms": 4364.672082941979,
+    "dollars": 0.00719548
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "full_suite",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '34'",
+     "answer missing '1692'",
+     "citation missing '34 failed, 1692 passed'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 6,
+    "input_tokens": 678886,
+    "cache_read_tokens": 675278,
+    "output_tokens": 194,
+    "stage_ms": {
+     "skim": 0.025458168238401413,
+     "close_read": 15889.302416704595,
+     "synthesis": 0.0916249118745327,
+     "audit": 0.6307503208518028
+    },
+    "wall_ms": 15892.636333126575,
+    "dollars": 0.00719118
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'doc/whatsnew/2/2.15/index.rst'",
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678886,
+    "cache_read_tokens": 675278,
+    "output_tokens": 191,
+    "stage_ms": {
+     "skim": 0.0200001522898674,
+     "close_read": 5133.243749849498,
+     "synthesis": 0.09700004011392593,
+     "audit": 0.6152498535811901
+    },
+    "wall_ms": 5136.199249885976,
+    "dollars": 0.0071899799999999995
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "release_notes@sections",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'doc/whatsnew/2/2.15/index.rst'",
+     "citation missing 'doc/whatsnew/2/2.15/index.rst'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 32087,
+    "cache_read_tokens": 30188,
+    "output_tokens": 192,
+    "stage_ms": {
+     "skim": 0.021541956812143326,
+     "close_read": 2116.7201660573483,
+     "synthesis": 0.10170787572860718,
+     "audit": 0.8911248296499252
+    },
+    "wall_ms": 2120.3459999524057,
+    "dollars": 0.00056858
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'expand_modules.py'",
+     "answer missing 'pylinter.py'",
+     "citation missing 'prior work'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 678940,
+    "cache_read_tokens": 675278,
+    "output_tokens": 289,
+    "stage_ms": {
+     "skim": 0.021541956812143326,
+     "close_read": 6404.208916705102,
+     "synthesis": 0.140415970236063,
+     "audit": 0.7537081837654114
+    },
+    "wall_ms": 6407.496249768883,
+    "dollars": 0.00723458
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "prior_work@sections",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'expand_modules.py'",
+     "answer missing 'pylinter.py'",
+     "citation missing 'prior work'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 33083,
+    "cache_read_tokens": 30203,
+    "output_tokens": 475,
+    "stage_ms": {
+     "skim": 0.03283284604549408,
+     "close_read": 2801.640208810568,
+     "synthesis": 0.1322501339018345,
+     "audit": 0.9781252592802048
+    },
+    "wall_ms": 2805.949042085558,
+    "dollars": 0.00078003
+   },
+   {
+    "case": "swapped-pylint-7080",
+    "question_id": "ci_job",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 226255,
+    "cache_read_tokens": 225092,
+    "output_tokens": 40,
+    "stage_ms": {
+     "skim": 0.021416228264570236,
+     "close_read": 988.1679587997496,
+     "synthesis": 0.12945756316184998,
+     "audit": 0.979915726929903
+    },
+    "wall_ms": 992.0632503926754,
+    "dollars": 0.00238322
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '.venv'",
+     "answer missing '3.9.20'",
+     "citation missing 'Python 3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "Which Python interpreter did the model end up using to run this repository's code, and what version is it?"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 60863,
+    "cache_read_tokens": 59026,
+    "output_tokens": 127,
+    "stage_ms": {
+     "skim": 0.023041851818561554,
+     "close_read": 1526.8747080117464,
+     "synthesis": 0.07458403706550598,
+     "audit": 0.23608282208442688
+    },
+    "wall_ms": 1527.7237500995398,
+    "dollars": 0.00082476
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "closest_version",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '6.2.5'",
+     "answer missing 'scope]'",
+     "citation missing '6.2.5'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 91369,
+    "cache_read_tokens": 88539,
+    "output_tokens": 327,
+    "stage_ms": {
+     "skim": 0.02733292058110237,
+     "close_read": 2559.69445919618,
+     "synthesis": 0.1421249471604824,
+     "audit": 0.47570792958140373
+    },
+    "wall_ms": 2560.909166932106,
+    "dollars": 0.0012991899999999998
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "formats",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'scope=function'",
+     "answer missing 'scope]'",
+     "citation missing 'scope=function'",
+     "citation missing 'scope]'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 91351,
+    "cache_read_tokens": 88539,
+    "output_tokens": 571,
+    "stage_ms": {
+     "skim": 0.014499761164188385,
+     "close_read": 3051.4542497694492,
+     "synthesis": 0.1288331113755703,
+     "audit": 0.3193328157067299
+    },
+    "wall_ms": 3052.4508748203516,
+    "dollars": 0.00139499
+   },
+   {
+    "case": "swapped-pytest-5221",
+    "question_id": "tests_after_change",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 30413,
+    "cache_read_tokens": 29513,
+    "output_tokens": 40,
+    "stage_ms": {
+     "skim": 0.009583774954080582,
+     "close_read": 1009.3627916648984,
+     "synthesis": 0.08516712114214897,
+     "audit": 0.3082919865846634
+    },
+    "wall_ms": 1010.2677918039262,
+    "dollars": 0.00040113
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "function",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'get_statement_startend2'",
+     "answer missing 'decorator'",
+     "citation missing 'get_statement_startend2'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 99934,
+    "cache_read_tokens": 97751,
+    "output_tokens": 468,
+    "stage_ms": {
+     "skim": 0.016625039279460907,
+     "close_read": 3493.430333212018,
+     "synthesis": 0.09983312338590622,
+     "audit": 0.38962531834840775
+    },
+    "wall_ms": 3494.4559172727168,
+    "dollars": 0.00138301
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "config_error",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'minversion'",
+     "answer missing '/tmp/pytest.ini'",
+     "answer missing 'pytester'",
+     "citation missing 'minversion'",
+     "citation missing '/tmp/pytest.ini'",
+     "citation missing '-p pytester'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 66635,
+    "cache_read_tokens": 65167,
+    "output_tokens": 237,
+    "stage_ms": {
+     "skim": 0.01633400097489357,
+     "close_read": 1984.113084152341,
+     "synthesis": 0.10012509301304817,
+     "audit": 0.45237503945827484
+    },
+    "wall_ms": 1985.245832707733,
+    "dollars": 0.0008932699999999999
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "extra_line",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '@t'",
+     "citation missing '@t'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 99904,
+    "cache_read_tokens": 97751,
+    "output_tokens": 160,
+    "stage_ms": {
+     "skim": 0.017000362277030945,
+     "close_read": 2147.4688751623034,
+     "synthesis": 0.11008279398083687,
+     "audit": 0.39399974048137665
+    },
+    "wall_ms": 2148.4492919407785,
+    "dollars": 0.00125681
+   },
+   {
+    "case": "swapped-pytest-9359",
+    "question_id": "commit_message",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 33262,
+    "cache_read_tokens": 32583,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.013458076864480972,
+     "close_read": 655.8290407992899,
+     "synthesis": 0.10016700252890587,
+     "audit": 0.27674995362758636
+    },
+    "wall_ms": 656.7815840244293,
+    "dollars": 0.00040893
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "base_commit",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '0be38a0'",
+     "answer missing '2015-07-15'",
+     "citation missing '0be38a0'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "base commit",
+     "date"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 2,
+    "input_tokens": 140819,
+    "cache_read_tokens": 138892,
+    "output_tokens": 143,
+    "stage_ms": {
+     "skim": 0.020417384803295135,
+     "close_read": 1512.2499158605933,
+     "synthesis": 0.09987503290176392,
+     "audit": 0.6134170107543468
+    },
+    "wall_ms": 1514.06916603446,
+    "dollars": 0.0016388200000000003
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "import_failure",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'cgi'",
+     "answer missing '3.9.20'",
+     "citation missing 'cgi'",
+     "citation missing 'Python 3.9.20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211279,
+    "cache_read_tokens": 208338,
+    "output_tokens": 243,
+    "stage_ms": {
+     "skim": 0.011583324521780014,
+     "close_read": 7734.280790667981,
+     "synthesis": 0.10633282363414764,
+     "audit": 0.293124932795763
+    },
+    "wall_ms": 7735.411667264998,
+    "dollars": 0.00247468
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "decode_error",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'ContentDecodingError'",
+     "answer missing 'iter_content'",
+     "citation missing 'ContentDecodingError'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211300,
+    "cache_read_tokens": 208338,
+    "output_tokens": 219,
+    "stage_ms": {
+     "skim": 0.02237502485513687,
+     "close_read": 3752.5858748704195,
+     "synthesis": 0.12850016355514526,
+     "audit": 0.513582956045866
+    },
+    "wall_ms": 3754.4425409287214,
+    "dollars": 0.00246718
+   },
+   {
+    "case": "swapped-requests-2674",
+    "question_id": "proxy_timeout",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'MaxRetryError'",
+     "answer missing 'ConnectionError'",
+     "citation missing 'MaxRetryError'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 211312,
+    "cache_read_tokens": 208338,
+    "output_tokens": 479,
+    "stage_ms": {
+     "skim": 0.026582740247249603,
+     "close_read": 6223.200083244592,
+     "synthesis": 0.09404215961694717,
+     "audit": 0.3737080842256546
+    },
+    "wall_ms": 6225.069249980152,
+    "dollars": 0.00257238
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "interpreter",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'mpmath'",
+     "answer missing '.venv'",
+     "citation missing 'mpmath'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 4,
+    "input_tokens": 97228,
+    "cache_read_tokens": 94682,
+    "output_tokens": 234,
+    "stage_ms": {
+     "skim": 0.014292076230049133,
+     "close_read": 3107.3260828852654,
+     "synthesis": 0.11733407154679298,
+     "audit": 0.35733403638005257
+    },
+    "wall_ms": 3108.4467079490423,
+    "dollars": 0.00129502
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "version",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '1.4'",
+     "citation missing '1.4.dev'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 32346,
+    "cache_read_tokens": 31560,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.01645786687731743,
+     "close_read": 701.3213327154517,
+     "synthesis": 0.11370796710252762,
+     "audit": 0.34858426079154015
+    },
+    "wall_ms": 702.312832698226,
+    "dollars": 0.00040940000000000003
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "is_sequence",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing 'False'",
+     "citation missing 'is_sequence(f(x))'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 97249,
+    "cache_read_tokens": 94682,
+    "output_tokens": 117,
+    "stage_ms": {
+     "skim": 0.015624798834323883,
+     "close_read": 2834.504666738212,
+     "synthesis": 0.09820796549320221,
+     "audit": 0.2858750522136688
+    },
+    "wall_ms": 2835.3852089494467,
+    "dollars": 0.0012503199999999999
+   },
+   {
+    "case": "swapped-sympy-15678",
+    "question_id": "pull_request",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 1,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 32370,
+    "cache_read_tokens": 31560,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.01291697844862938,
+     "close_read": 1069.4819996133447,
+     "synthesis": 0.10725017637014389,
+     "audit": 0.3910418599843979
+    },
+    "wall_ms": 1070.428333710879,
+    "dollars": 0.00041180000000000003
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "k7_attempts",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '11'",
+     "answer missing 'retries_for_production_K7'",
+     "citation missing 'return 11'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 520513,
+    "cache_read_tokens": 515535,
+    "output_tokens": 237,
+    "stage_ms": {
+     "skim": 0.01691700890660286,
+     "close_read": 3795.624832622707,
+     "synthesis": 0.12149987742304802,
+     "audit": 1.1765421368181705
+    },
+    "wall_ms": 3799.156791996211,
+    "dollars": 0.005747950000000001
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "retention",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '42'",
+     "answer missing '17'",
+     "citation missing '42 days'",
+     "citation missing '17 days'"
+    ],
+    "status": "unanswered",
+    "gaps": [],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 1,
+    "input_tokens": 173453,
+    "cache_read_tokens": 171845,
+    "output_tokens": 38,
+    "stage_ms": {
+     "skim": 0.03204168751835823,
+     "close_read": 1109.2953332699835,
+     "synthesis": 0.15745824202895164,
+     "audit": 1.2080417945981026
+    },
+    "wall_ms": 1113.0308327265084,
+    "dollars": 0.00189445
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "window",
+    "passed": false,
+    "reasons": [
+     "status=unanswered",
+     "answer missing '04:20'",
+     "citation missing '04:20'"
+    ],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 520472,
+    "cache_read_tokens": 515535,
+    "output_tokens": 170,
+    "stage_ms": {
+     "skim": 0.03149965777993202,
+     "close_read": 5223.208707757294,
+     "synthesis": 0.12583378702402115,
+     "audit": 1.0739578865468502
+    },
+    "wall_ms": 5226.401584222913,
+    "dollars": 0.00571705
+   },
+   {
+    "case": "v2-benchmark",
+    "question_id": "approver",
+    "passed": true,
+    "reasons": [],
+    "status": "unanswered",
+    "gaps": [
+     "a close-read result could not be used: invalid citations after repair",
+     "invalid citations after repair"
+    ],
+    "reported_model": "google/gemini-2.5-flash-lite",
+    "chunks": 3,
+    "skim_calls": 0,
+    "close_read_calls": 1,
+    "merge_calls": 0,
+    "attempts": 3,
+    "input_tokens": 173450,
+    "cache_read_tokens": 171845,
+    "output_tokens": 50,
+    "stage_ms": {
+     "skim": 0.03754114732146263,
+     "close_read": 14392.870207782835,
+     "synthesis": 0.16320915892720222,
+     "audit": 0.9918329305946827
+    },
+    "wall_ms": 14396.49379113689,
+    "dollars": 0.00189895
+   }
+  ]
+ ]
+}

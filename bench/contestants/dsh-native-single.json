@@ -1,0 +1,1 @@
+{"v": 1, "name": "dsh-native-single", "profile_patch": "dsh-native-single.patch.yml", "setup": "none", "goal_after_prompt": true}

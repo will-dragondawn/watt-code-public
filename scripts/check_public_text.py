@@ -17,7 +17,6 @@ NAMES = (
     "Ray" + "Cue",
     "Tofu" + " Projects",
     "github" + "-business",
-    "will" + "-dragondawn",
 )
 PATTERN = re.compile(
     r"/Volumes" + "/"

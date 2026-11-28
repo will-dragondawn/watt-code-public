@@ -72,9 +72,9 @@ DSH 插件在宿主进程里提供的函数。
 假设是：更小、增长更慢的 context 能保持或提高质量，至少和 DSH 的原生模式相比是这样。目标和指标见
 `docs/vision.zh.md`。目前的数据只有一轮、每格一次运行，报告里写明了哪些结论还下不了：
 
-- [长程库题评测，2026 年 11 月](docs/reports/long-horizon-library-eval.zh.html)：Commit0 库题，测试对 agent
+- [长程库题评测，2026 年 11 月](https://will-dragondawn.github.io/watt-code-public/reports/long-horizon-library-eval.zh.html)：Commit0 库题，测试对 agent
   隐藏，DeepSeek Flash 和 GPT 6.2 Sol。
-- [案例：DeepSeek Flash 以“预算不够”为由提前收工](docs/reports/case-study-deepseek-flash-early-wrap-up.zh.html)：
+- [案例：DeepSeek Flash 以“预算不够”为由提前收工](https://will-dragondawn.github.io/watt-code-public/reports/case-study-deepseek-flash-early-wrap-up.zh.html)：
   模型看不到 context 用量时会怎么做，看得到之后有什么变化。
 
 `bench/` 是产出这些数据的评测台：让 DSH 原生模式、DSH 自带的 ptc 模式和 Watt Code 在同样的题目上

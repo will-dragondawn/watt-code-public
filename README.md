@@ -96,9 +96,9 @@ quality, at least compared with DSH's native mode. Goals and metrics are in
 `docs/vision.md`. The data so far is one round with one run per cell, and the
 reports say what cannot be concluded from it:
 
-- [Long-horizon library tasks, November 2026](docs/reports/long-horizon-library-eval.html):
+- [Long-horizon library tasks, November 2026](https://will-dragondawn.github.io/watt-code-public/reports/long-horizon-library-eval.html):
   Commit0 libraries with the tests hidden, DeepSeek Flash and GPT 6.2 Sol.
-- [Case study: DeepSeek Flash wrapping up early because its "budget" is running out](docs/reports/case-study-deepseek-flash-early-wrap-up.html):
+- [Case study: DeepSeek Flash wrapping up early because its "budget" is running out](https://will-dragondawn.github.io/watt-code-public/reports/case-study-deepseek-flash-early-wrap-up.html):
   what the model does when it cannot see its context usage, and what changed
   once it could.
 

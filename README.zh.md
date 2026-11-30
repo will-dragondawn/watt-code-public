@@ -10,6 +10,8 @@ Watt Code 是一组 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-h
 
 [![Watt Code walkthrough on YouTube](https://img.youtube.com/vi/omb1ly5NOqc/maxresdefault.jpg)](https://youtu.be/omb1ly5NOqc)
 
+这些设计背后的理由，有一篇长文（英文）：[The less obvious reasons for programmatic tool calling](https://will-dragondawn.github.io/watt-code-public/less-obvious-reasons.html)。
+
 ## 在验证什么
 
 **本地的 programmatic tool calling（local PTC）。** 模型不再一步发一个工具调用，而是写一段 Python；

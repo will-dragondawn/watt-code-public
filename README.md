@@ -11,6 +11,8 @@ A casual walkthrough (click to watch on YouTube):
 
 [![Watt Code walkthrough on YouTube](https://img.youtube.com/vi/omb1ly5NOqc/maxresdefault.jpg)](https://youtu.be/omb1ly5NOqc)
 
+The reasoning behind the design, at length: [The less obvious reasons for programmatic tool calling](https://will-dragondawn.github.io/watt-code-public/less-obvious-reasons.html).
+
 ## What is being checked
 
 **Local programmatic tool calling (local PTC).** Instead of one tool call per
